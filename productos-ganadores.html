@@ -1224,5 +1224,6 @@ function applyExpired(){
 })();
 </script>
 <script>/* muestra también el precio en dólares dentro de la caja de pesos */(function(){var s=document.getElementById('price-main-usd'),d=document.getElementById('ars-usdref');if(!s||!d)return;function f(){d.innerHTML='o <span>'+s.textContent.trim()+'</span> <small>si pagás en dólares (PayPal)</small>'}f();new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true});})();</script>
+<script defer src="https://www.cosmart.com.ar/hm.js"></script>
 </body>
 </html>

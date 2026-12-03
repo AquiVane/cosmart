@@ -148,7 +148,7 @@ test('home: cada enlace tiene nombre accesible (texto o aria-label)', () => {
 });
 
 test('home: scripts y CSS locales con versión (?v=) y existentes', () => {
-  for (const m of home.matchAll(/(?:src|href)="(\/home\/[^"?]+)(\?v=[^"]+)?"/g)) {
+  for (const m of home.matchAll(/(?:src|href)="(\/home\/[^"?]+\.(?:css|js))(\?v=[^"]+)?"/g)) {
     assert.ok(m[2], 'sin ?v= ' + m[1]);
     assert.ok(fs.existsSync(path.join(root, m[1])), 'no existe ' + m[1]);
   }

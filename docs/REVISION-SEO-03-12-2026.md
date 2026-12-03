@@ -3,6 +3,8 @@
 Rama `claude/seo-www-hreflang-training-links` (PR en borrador). No se desplegó nada ni se tocó Cloudflare ni Search Console.
 
 ## 1. Versión final: con www (verificado en producción)
+> Actualización: mientras esta rama estaba en revisión, `main` recibió el commit «Sitio con www en todas las URLs y mejoras de PageSpeed en la home». Se mergeó `main` y lo que aporta esta rama sobre eso es: hreflang eliminado, esquema WebSite, bloque de catálogo de Training, pruebas y checklist. Los tests de www sirven ahora como red de seguridad.
+
 - `https://cosmart.com.ar/` → **301** → `https://www.cosmart.com.ar/` (conserva ruta; sin bucles; `www` responde 200).
 - Cambiado en el repo: canonical, og:url, og:image, JSON-LD (Organization + **WebSite nuevo**), enlaces internos, `robots.txt` (Sitemap), `sitemap.xml`, `llms.txt`, `cookie-banner.js` y las 31 páginas con URLs sin www.
 - Sin tocar a propósito: subdominios (training, euforia, design, etc.), `_headers` (`frame-ancestors` conserva el dominio raíz), alarma anticlon, animación de la órbita.

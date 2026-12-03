@@ -95,25 +95,17 @@ function link(text, href, blank, cls){
   if (cls) a.className = cls; return a;
 }
 
-/* ---------- Órbita: cada ícono abre su puerto en pestaña nueva ---------- */
-(function(){
-  var spin = document.getElementById('spin');
-  PORTS.forEach(function(p, i){
-    var s = document.createElement('div'); s.className = 'sat'; s.style.setProperty('--a', (i * 40) + 'deg');
-    var a = document.createElement('a'); a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
-    a.setAttribute('aria-label', p.name === p.label ? p.name : p.name + ' — ' + p.label);
-    a.innerHTML = svg(p.id) + '<em></em>'; a.querySelector('em').textContent = p.label;
-    s.appendChild(a); spin.appendChild(s);
-  });
-})();
+/* ---------- Órbita: los íconos ya vienen en el HTML (los genera tools/build-home.js) ---------- */
 
-/* ---------- Puertos: palabras grandes + ficha ----------
-   Escritorio: al pasar el mouse cambia la ficha de la derecha.
-   Celu: cada puerto se abre solo al llegar al centro de la pantalla (y también con un toque). */
+/* ---------- Puertos ----------
+   Escritorio: al pasar el mouse (o tocar) cambia la ficha de la derecha.
+   Celu: la sección queda fija mientras bajás; la rueda de nombres avanza y la ficha cambia, sin que la página salte. */
 (function(){
-  var list = document.getElementById('ports'), side = document.getElementById('side');
-  var wide = matchMedia('(min-width: 900px)'), hover = matchMedia('(hover: hover)'), n = PORTS.length;
-  function fill(inner, p, i){
+  var scroller = document.getElementById('portsScroll'), list = document.getElementById('ports');
+  var inner = document.querySelector('#ficha-puerto .sheet-in');
+  var arts = [].slice.call(list.querySelectorAll('.port')), n = arts.length;
+  var wide = matchMedia('(min-width: 900px)'), hover = matchMedia('(hover: hover)');
+  function fill(p, i){
     inner.innerHTML = '<div class="sheet-head"><span class="sheet-ico">' + svg(p.id) + '</span><span class="sheet-count"><b>' + ('0' + (i + 1)).slice(-2) + '</b> / ' + ('0' + n).slice(-2) + '</span></div><small></small><h3></h3><p></p><ul></ul><div class="btns"></div>';
     inner.querySelector('small').textContent = p.name;
     inner.querySelector('h3').textContent = p.label;
@@ -124,84 +116,62 @@ function link(text, href, blank, cls){
     bt.appendChild(link('Contactar', WA + encodeURIComponent('Hola! Vengo del sitio de COSMART y me interesa ' + p.name + ' (' + p.label + ')'), true, 'btn btn-red'));
     bt.appendChild(link('Ver más', p.url, true, 'btn btn-ghost'));
   }
-  /* Ficha grande de escritorio */
-  var sheet = document.createElement('div'); sheet.className = 'sheet';
-  sheet.innerHTML = '<div class="sheet-in"></div>'; side.appendChild(sheet);
-  var inner = sheet.firstChild;
-  var rows = [], folds = [];
-  PORTS.forEach(function(p, i){
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'port';
-    b.innerHTML = '<span class="top"><span class="n">' + ('0' + (i + 1)).slice(-2) + '</span><span class="w"></span><span class="nm"></span></span><span class="d"></span>';
-    b.querySelector('.w').textContent = p.label + '.';
-    b.querySelector('.nm').textContent = p.name;
-    b.querySelector('.d').textContent = p.desc.split('. ')[0].replace(/\.$/, '') + '.';
-    b.onclick = function(){ if (wide.matches) show(i); else toggle(i); };
-    b.onmouseenter = function(){ if (wide.matches && hover.matches) show(i); };
-    b.onfocus = function(){ if (wide.matches) show(i); };
-    /* Ficha plegada de celu, debajo de cada palabra */
-    var f = document.createElement('div'); f.className = 'fold';
-    f.innerHTML = '<div><div class="sheet"><div class="sheet-in"></div></div></div>';
-    fill(f.querySelector('.sheet-in'), p, i);
-    list.appendChild(b); list.appendChild(f);
-    rows.push(b); folds.push(f);
-  });
-  var cur = -1, swapT = null;
+  var cur = 0, swapT = null;
   function show(i){
     if (i === cur) return;
-    var first = cur === -1; cur = i;
-    rows.forEach(function(r, j){ r.classList.toggle('open', j === i); });
+    cur = i;
+    arts.forEach(function(a, j){ a.classList.toggle('open', j === i); });
+    list.style.setProperty('--cur', i);
     clearTimeout(swapT);
-    if (first || RM) fill(inner, PORTS[i], i);
-    else { inner.classList.add('swap'); swapT = setTimeout(function(){ fill(inner, PORTS[i], i); inner.classList.remove('swap'); }, 220); }
+    if (RM) fill(PORTS[i], i);
+    else { inner.classList.add('swap'); swapT = setTimeout(function(){ fill(PORTS[i], i); inner.classList.remove('swap'); }, 180); }
   }
-  /* Celu: acordeón con el scroll. Se abre el puerto que entra en pantalla y se cierra el anterior.
-     El cambio de alto es instantáneo y se compensa el scroll, así la página no salta; lo que se anima es la ficha. */
-  var mcur = -1, ticking = false;
-  function setMobile(b){
-    if (b === mcur) return;
-    var anchor = b >= 0 ? rows[b] : (mcur >= 0 ? rows[mcur] : null);
-    var before = anchor ? anchor.getBoundingClientRect().top : 0;
-    if (mcur >= 0) { rows[mcur].classList.remove('open'); folds[mcur].classList.remove('show'); }
-    if (b >= 0) { rows[b].classList.add('open'); folds[b].classList.add('show'); }
-    mcur = b;
-    if (anchor) { var diff = anchor.getBoundingClientRect().top - before; if (Math.abs(diff) > 1) window.scrollBy(0, diff); }
-  }
+  list.style.setProperty('--cur', 0);
+  /* Celu: el avance depende de cuánto bajaste dentro de la sección */
+  function step(){ return innerHeight * 0.42; }
   function onScroll(){
     ticking = false;
     if (wide.matches) return;
-    var line = innerHeight * 0.72, b = -1;
-    for (var i = 0; i < rows.length; i++) { if (rows[i].getBoundingClientRect().top < line) b = i; else break; }
-    /* Para volver a uno anterior, el actual tiene que haber bajado bastante (evita que titile) */
-    if (b < mcur && rows[mcur].getBoundingClientRect().top < innerHeight * 0.88) return;
-    setMobile(b);
+    var top = scroller.getBoundingClientRect().top;
+    var i = Math.max(0, Math.min(n - 1, Math.floor((60 - top) / step() + 0.15)));
+    show(i);
   }
+  var ticking = false;
   addEventListener('scroll', function(){ if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive: true});
   addEventListener('resize', onScroll);
-  function toggle(i){ setMobile(i === mcur ? -1 : i); }
-  document.documentElement.style.overflowAnchor = 'none';
-  function sync(){ if (wide.matches) { var c = cur < 0 ? 0 : cur; cur = -1; show(c); } }
-  wide.addEventListener('change', sync); sync();
+  arts.forEach(function(a, i){
+    var b = a.querySelector('.top');
+    b.addEventListener('click', function(){
+      if (wide.matches) { show(i); return; }
+      var y = scroller.getBoundingClientRect().top + scrollY + i * step() + 2;
+      window.scrollTo({top: y, behavior: RM ? 'auto' : 'smooth'});
+    });
+    b.addEventListener('mouseenter', function(){ if (wide.matches && hover.matches) show(i); });
+    b.addEventListener('focus', function(){ if (wide.matches) show(i); });
+  });
+  onScroll();
 })();
 
-/* ---------- Biblioteca 3D con flechas ---------- */
+/* ---------- Biblioteca 3D con flechas (las portadas ya vienen en el HTML) ---------- */
 (function(){
   var shelf = document.getElementById('shelf'), info = document.getElementById('info'), cur = 0, auto = null, touched = false;
-  var books = SHELF.map(function(k){ return PRODUCTS[k]; }), n = books.length;
-  var els = books.map(function(b, i){
-    var d = document.createElement('div'); d.className = 'book';
-    var im = document.createElement('img'); im.src = b.img; im.alt = b.title; im.loading = i < 3 ? 'eager' : 'lazy';
-    d.appendChild(im);
-    d.onclick = function(){ if (i === cur) window.open(b.url, '_blank', 'noopener'); else go(i, true); };
-    shelf.appendChild(d); return d;
+  var els = [].slice.call(shelf.querySelectorAll('.book')), n = els.length;
+  var books = els.map(function(e){ return PRODUCTS[e.dataset.k]; });
+  els.forEach(function(d, i){
+    d.addEventListener('click', function(e){ if (i !== cur) { e.preventDefault(); go(i, true); } });
   });
-  function render(){
+  function render(first){
     els.forEach(function(d, i){
       var o = i - cur; if (o > n / 2) o -= n; if (o < -n / 2) o += n;
       var a = Math.abs(o);
       d.style.transform = 'translateX(' + (o * 58) + '%) rotateY(' + (-o * 38) + 'deg) scale(' + (1 - Math.min(a, 3) * .16) + ')';
       d.style.zIndex = 10 - a; d.style.opacity = a > 2 ? 0 : 1; d.style.filter = a ? 'brightness(.5)' : 'none';
       d.classList.toggle('cur', a === 0);
+      d.tabIndex = a === 0 ? 0 : -1;
     });
+    document.getElementById('num').textContent = ('0' + (cur + 1)).slice(-2) + ' / ' + ('0' + n).slice(-2);
+    document.getElementById('bar').style.width = ((cur + 1) / n * 100) + '%';
+    if (first) return;
     var b = books[cur];
     info.classList.add('fade');
     setTimeout(function(){
@@ -209,8 +179,6 @@ function link(text, href, blank, cls){
       var l = info.querySelector('a'); l.href = b.url; l.textContent = b.cta + ' →';
       info.classList.remove('fade');
     }, 180);
-    document.getElementById('num').textContent = ('0' + (cur + 1)).slice(-2) + ' / ' + ('0' + n).slice(-2);
-    document.getElementById('bar').style.width = ((cur + 1) / n * 100) + '%';
   }
   function go(i, user){ cur = (i + n) % n; render(); if (user) { touched = true; clearInterval(auto); auto = null; } }
   document.getElementById('prev').onclick = function(){ go(cur - 1, true); };
@@ -218,12 +186,13 @@ function link(text, href, blank, cls){
   var x0 = null;
   shelf.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive: true});
   shelf.addEventListener('touchend', function(e){ if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1), true); x0 = null; });
-  render();
+  render(true);
   if (!RM) new IntersectionObserver(function(es){ es.forEach(function(e){
     if (e.isIntersecting && !auto && !touched) auto = setInterval(function(){ go(cur + 1); }, 2000);
     else if (!e.isIntersecting) { clearInterval(auto); auto = null; }
   }); }, {threshold: .4}).observe(shelf);
 })();
+
 
 /* ---------- AI OS: responde solo con la información cargada ---------- */
 var log = document.getElementById('log'), busy = false;

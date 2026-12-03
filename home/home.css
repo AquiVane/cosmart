@@ -222,27 +222,21 @@ h2{font-weight:800;letter-spacing:-.03em}
 .ask-form button{flex:none;width:50px;height:50px;border-radius:50%;border:0;background:linear-gradient(180deg,#f0141f,#c4000c);color:#fff;font-size:20px;cursor:pointer}
 .all{display:block;text-align:center;margin-top:18px;font-weight:600;color:rgba(255,255,255,.8);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.3)}
 
-/* Puertos: palabras grandes que se despliegan (estilo Voz / Enfoque) + ficha elegante */
+/* Puertos: palabras grandes + ficha (contenido fijo en el HTML para buscadores) */
 .ports{display:grid}
-.port{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:16px 0 14px;border-bottom:1px solid var(--border);scroll-margin-top:76px}
-.port .top{display:flex;align-items:baseline;gap:12px}
+.port{border-bottom:1px solid var(--border);padding:16px 0 14px}
+.port-h{margin:0;font:inherit}
+.port .top{all:unset;box-sizing:border-box;display:flex;align-items:baseline;gap:12px;width:100%;cursor:pointer}
+.port .top:focus-visible{outline:1px solid rgba(255,255,255,.4);outline-offset:4px}
 .port .n{font-size:11px;font-weight:600;color:var(--red2);letter-spacing:.14em;min-width:22px}
 .port .w{font-size:clamp(34px,9.6vw,60px);line-height:1;font-weight:800;letter-spacing:-.04em;color:rgba(255,255,255,.16);transition:color .4s}
 .port .nm{margin-left:auto;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.35);transition:color .4s;white-space:nowrap}
-.port .d{display:block;max-height:0;opacity:0;overflow:hidden;color:var(--muted);font-size:15px;padding-left:34px;transition:max-height .5s,opacity .5s,margin .5s}
+.port .d{max-height:0;opacity:0;overflow:hidden;color:var(--muted);font-size:15px;padding-left:34px;transition:max-height .5s,opacity .5s,margin .5s}
+.port-detail{display:none}
 .port.open .w{background:linear-gradient(90deg,var(--red2),var(--orange),var(--sky),var(--orange),var(--red2));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
 .port.open .nm{color:rgba(255,255,255,.75)}
 .port.open .d{max-height:80px;opacity:1;margin-top:8px}
-.port:focus-visible{outline:1px solid rgba(255,255,255,.4);outline-offset:4px}
-/* Fichas plegadas del celu */
-.fold{display:grid;grid-template-rows:0fr}
-.fold > div{overflow:hidden;min-height:0}
-.fold.show{grid-template-rows:1fr}
-.fold .sheet{opacity:0;transform:translateY(10px);transition:opacity .6s .15s,transform .6s .15s}
-.fold.show .sheet{opacity:1;transform:none}
-@media(min-width:900px){.fold{display:none}}
 @media(max-width:899px){
-  .ports-side{display:none}
   /* Órbita más chica y compacta en el celu, todo en la misma proporción */
   .orbit{width:min(236px,62vw);margin:44px auto 50px}
   .sat{width:44px;height:44px;margin:-22px;transform:rotate(var(--a)) translateY(calc(min(236px,62vw) / -2)) rotate(calc(-1 * var(--a)))}
@@ -254,12 +248,30 @@ h2{font-weight:800;letter-spacing:-.03em}
   /* Texto chico de la portada: la rayita arriba para que quede centrado */
   .hero-grid .chip,.sec-head[style*="center"] .chip{flex-direction:column;gap:10px}
   .hero-grid .chip{letter-spacing:.14em;font-size:10px}
+
+  /* Puertos en el celu: escenario fijo mientras se baja (rueda de nombres + ficha). Nada cambia de alto: no hay saltos. */
+  .ports-scroll{height:calc(8 * 42vh + 100vh - 60px)}
+  .ports-wrap{position:sticky;top:60px;height:calc(100vh - 60px);display:flex;flex-direction:column;padding-top:6px}
+  .ports{flex:none;height:150px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
+  .port{height:50px;padding:0;border:0;display:flex;align-items:center;transform:translateY(calc((1 - var(--cur, 0)) * 50px));transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s;opacity:.4}
+  .port.open{opacity:1}
+  .port-h{width:100%}
+  .port .top{align-items:center}
+  .port .w{font-size:clamp(26px,7.6vw,36px)}
+  .port .nm,.port .d{display:none}
+  .ports-side{flex:1;min-height:0}
+  .ports-side .sheet{margin:6px 0 0;padding:20px 20px 18px}
+  .ports-side .sheet-head{display:none}
+  .ports-side .sheet h3{display:none}
+  .ports-side .sheet p{font-size:15px;line-height:1.55;margin-top:6px}
+  .ports-side .sheet ul{margin:14px 0 16px}
+  .ports-side .sheet li{padding:8px 0;font-size:14px}
+  .ports-side .sheet .btns{grid-template-columns:1fr 1fr;justify-content:stretch}
+  .ports-side .sheet .btn{padding:13px 10px}
 }
-@media(max-width:899px){
-  .port .w{font-size:clamp(28px,8.2vw,44px)}
-  .port .top{flex-wrap:wrap}
-  .port .nm{order:3;width:100%;margin:6px 0 0 34px;font-size:10px}
-  .port.open .d{display:none}
+@media(max-width:899px) and (max-height:700px){
+  .ports{height:100px}
+  .ports-side .sheet li:nth-child(n+3){display:none}
 }
 
 /* Ficha */

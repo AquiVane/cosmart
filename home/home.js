@@ -114,7 +114,7 @@ function link(text, href, blank, cls){
     p.items.forEach(function(t, k){ var li = document.createElement('li'); li.innerHTML = '<i>' + ('0' + (k + 1)).slice(-2) + '</i><span></span>'; li.lastChild.textContent = t; ul.appendChild(li); });
     var bt = inner.querySelector('.btns');
     bt.appendChild(link('Contactar', WA + encodeURIComponent('Hola! Vengo del sitio de COSMART y me interesa ' + p.name + ' (' + p.label + ')'), true, 'btn btn-red'));
-    bt.appendChild(link('Ver más', p.url, true, 'btn btn-ghost'));
+    bt.appendChild(link('Ver más de ' + p.name, p.url, true, 'btn btn-ghost'));
   }
   var cur = 0, swapT = null;
   function show(i){

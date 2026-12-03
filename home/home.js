@@ -220,7 +220,7 @@ function link(text, href, blank, cls){
   shelf.addEventListener('touchend', function(e){ if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1), true); x0 = null; });
   render();
   if (!RM) new IntersectionObserver(function(es){ es.forEach(function(e){
-    if (e.isIntersecting && !auto && !touched) auto = setInterval(function(){ go(cur + 1); }, 4500);
+    if (e.isIntersecting && !auto && !touched) auto = setInterval(function(){ go(cur + 1); }, 2000);
     else if (!e.isIntersecting) { clearInterval(auto); auto = null; }
   }); }, {threshold: .4}).observe(shelf);
 })();

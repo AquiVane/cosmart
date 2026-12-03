@@ -22,7 +22,7 @@ const sheetInner = (p, i) =>
   `<div class="sheet-head"><span class="sheet-ico">${svg(p.id)}</span><span class="sheet-count"><b>${two(i + 1)}</b> / ${two(PORTS.length)}</span></div>` +
   `<small>${esc(p.name)}</small><h3>${esc(p.label)}</h3><p>${esc(p.desc)}</p><ul>` +
   p.items.map((t, k) => `<li><i>${two(k + 1)}</i><span>${esc(t)}</span></li>`).join('') +
-  `</ul><div class="btns"><a class="btn btn-red" href="${esc(wa(p))}" ${blank}>Contactar</a><a class="btn btn-ghost" href="${esc(p.url)}" ${blank}>Ver más</a></div>`;
+  `</ul><div class="btns"><a class="btn btn-red" href="${esc(wa(p))}" ${blank}>Contactar</a><a class="btn btn-ghost" href="${esc(p.url)}" ${blank}>Ver más de ${esc(p.name)}</a></div>`;
 
 const ports = PORTS.map((p, i) =>
   `<article class="port${i === 0 ? ' open' : ''}" id="puerto-${p.id}" data-i="${i}">

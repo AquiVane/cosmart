@@ -3,5 +3,5 @@ Allow: /
 Disallow: /brujula/asesoria
 Disallow: /brujula/asesoria/gracias
 
-Sitemap: https://cosmart.com.ar/sitemap.xml
-Sitemap: https://cosmart.com.ar/bitacora/sitemap.xml
+Sitemap: https://www.cosmart.com.ar/sitemap.xml
+Sitemap: https://www.cosmart.com.ar/bitacora/sitemap.xml

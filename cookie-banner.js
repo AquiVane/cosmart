@@ -23,7 +23,7 @@
   texto.style.cssText = 'max-width:640px;';
   texto.innerHTML = 'Usamos cookies técnicas necesarias para el funcionamiento del sitio (como mantener tu sesión iniciada). '
     + 'No usamos cookies de seguimiento publicitario de terceros. '
-    + '<a href="https://cosmart.com.ar/politica-de-privacidad#cookies" target="_blank" style="color:#93c5fd;text-decoration:underline;">Más información</a>';
+    + '<a href="https://www.cosmart.com.ar/politica-de-privacidad#cookies" target="_blank" style="color:#93c5fd;text-decoration:underline;">Más información</a>';
 
   var btn = document.createElement('button');
   btn.type = 'button';

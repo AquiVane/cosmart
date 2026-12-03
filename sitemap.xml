@@ -3,14 +3,14 @@
 
   <!-- HOME -->
   <url>
-    <loc>https://cosmart.com.ar/</loc>
+    <loc>https://www.cosmart.com.ar/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://cosmart.com.ar/bitacora</loc>
+    <loc>https://www.cosmart.com.ar/bitacora</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -18,35 +18,35 @@
 
   <!-- SERVICIOS PRINCIPALES -->
   <url>
-    <loc>https://cosmart.com.ar/brujula</loc>
+    <loc>https://www.cosmart.com.ar/brujula</loc>
     <lastmod>2026-08-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://cosmart.com.ar/brujula/autodiagnostico</loc>
+    <loc>https://www.cosmart.com.ar/brujula/autodiagnostico</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://cosmart.com.ar/fractional-cmo</loc>
+    <loc>https://www.cosmart.com.ar/fractional-cmo</loc>
     <lastmod>2026-08-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://cosmart.com.ar/auditoria-de-marketing</loc>
+    <loc>https://www.cosmart.com.ar/auditoria-de-marketing</loc>
     <lastmod>2026-08-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://cosmart.com.ar/consultora-de-marketing</loc>
+    <loc>https://www.cosmart.com.ar/consultora-de-marketing</loc>
     <lastmod>2026-08-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -54,14 +54,14 @@
 
   <!-- PROGRAMAS / PRODUCTOS -->
   <url>
-    <loc>https://cosmart.com.ar/productos-ganadores</loc>
+    <loc>https://www.cosmart.com.ar/productos-ganadores</loc>
     <lastmod>2026-08-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://cosmart.com.ar/productos-ganadores/metodo</loc>
+    <loc>https://www.cosmart.com.ar/productos-ganadores/metodo</loc>
     <lastmod>2026-08-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -69,28 +69,28 @@
 
   <!-- LANDING PAGES LATAM -->
   <url>
-    <loc>https://cosmart.com.ar/marketing-digital-uruguay</loc>
+    <loc>https://www.cosmart.com.ar/marketing-digital-uruguay</loc>
     <lastmod>2026-08-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://cosmart.com.ar/marketing-digital-panama</loc>
+    <loc>https://www.cosmart.com.ar/marketing-digital-panama</loc>
     <lastmod>2026-08-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://cosmart.com.ar/marketing-digital-costa-rica</loc>
+    <loc>https://www.cosmart.com.ar/marketing-digital-costa-rica</loc>
     <lastmod>2026-08-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://cosmart.com.ar/marketing-digital-republica-dominicana</loc>
+    <loc>https://www.cosmart.com.ar/marketing-digital-republica-dominicana</loc>
     <lastmod>2026-08-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -98,7 +98,7 @@
 
   <!-- LEGAL -->
   <url>
-    <loc>https://cosmart.com.ar/politica-de-privacidad</loc>
+    <loc>https://www.cosmart.com.ar/politica-de-privacidad</loc>
     <lastmod>2026-08-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>

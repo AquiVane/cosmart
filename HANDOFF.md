@@ -1,5 +1,9 @@
 # HANDOFF — cosmart (sitio principal, www.cosmart.com.ar)
 
+## 03/12 (noche) — SEO: todo a www, sin hreflang, catálogo Training en texto, pruebas (rama `claude/seo-www-hreflang-training-links`, PR en borrador, sin mergear)
+- Detalle y checklist: `docs/REVISION-SEO-03-12-2026.md`. Pruebas: `npm test` (locales) y `npm run test:live` (producción, después del deploy).
+- El pendiente SEO de abajo (canonical/sitemap sin www) quedó resuelto en la rama. Pendiente fuera del repo: sitemap de la Bitácora y OAI-SearchBot en Cloudflare (manual).
+
 ## 03/12 — Home (`index.html`) rediseñada: estilo Training + AI Operating System (pedido de Vaneh, varias rondas de propuestas)
 - **Archivos:** `index.html` (conserva el `<head>` anterior: alarma anticlon, SEO, hreflang, OG, ld+json, favicons; y los scripts ct-track, cookie-banner y hm.js) + `home/home.css` + `home/home.js`. Ya no hay imágenes en base64 dentro del HTML.
 - **Estructura:** sin pantalla de carga (Vaneh pidió que entre directo) → portada con la palabra que se escribe sola (propósito / estrategia / identidad, con degradé) y la órbita del "COSMART AI OS" con los 9 puertos clicables (a la derecha en escritorio, debajo del título en el celu) → franja azul de datos (10+ años, 7:1, 360°, 31k) → AI OS como "documento maestro" color arena → biblioteca 3D de Training con flechas (portadas de la tienda, borde rojo) + chatbot del AI OS → "Cada puerto, una especialidad" (palabras grandes; escritorio: hover cambia la ficha de la derecha; celu: acordeón con el scroll, uno abierto a la vez) → Liderazgo 360° → frase de Vaneh → Faro VIP → "Ver programas".

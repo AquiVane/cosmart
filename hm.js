@@ -10,7 +10,7 @@
  *
  * Respeta "No rastrear" (DNT / Global Privacy Control). Para NO medir tus propias visitas:
  *   abrí cualquier página con  ?hm_off=1  (y  ?hm_off=0  para volver a medir).
- * Se carga con:  <script defer src="https://cosmart.com.ar/hm.js"></script>
+ * Se carga con:  <script defer src="https://www.cosmart.com.ar/hm.js"></script>
  */
 (function () {
   'use strict';

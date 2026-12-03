@@ -1,0 +1,15 @@
+# COSMART
+
+> COSMART es el ecosistema de marketing digital de Vaneh Fernández (fundadora, Técnica Superior en Marketing Digital y Comunicación), para emprendedores, pymes y profesionales de Latinoamérica. Ayuda a ganar más dinero y más tiempo con estrategia de marketing, apps creadas con IA, publicidad paga, diseño, redes sociales y productos digitales.
+
+## Autora y servicios
+- [Vaneh Fernández y Fractional CMO](https://www.cosmart.com.ar/fractional-cmo): dirección de marketing a medida.
+- [Creá y vendé tu app (mentoría)](https://training.cosmart.com.ar/crea-y-vende-tu-app): 3 sesiones en vivo para crear tu primera app con IA y prepararla para generar ingresos. Cupos limitados.
+- [COSMART Training: cursos y ebooks](https://training.cosmart.com.ar): cursos y ebooks de marketing, contenidos e IA.
+- [Hub para agencias de marketing](https://hub.cosmart.com.ar/gestion-de-clientes-para-agencias.html): gestión de clientes, contenidos y tareas.
+- [App de Calendario](https://apps.cosmart.com.ar/calendario): calendario de contenidos y links para redes (suscripción).
+
+## Bitácora
+- [Bitácora COSMART](https://www.cosmart.com.ar/bitacora): artículos de estrategia de marketing, apps con IA y cómo ganar más dinero y más tiempo.
+- [Listado actualizado para IAs](https://www.cosmart.com.ar/bitacora/llms.txt)
+- [RSS](https://www.cosmart.com.ar/bitacora/rss.xml)

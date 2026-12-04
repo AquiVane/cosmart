@@ -1,5 +1,12 @@
 # HANDOFF — cosmart (sitio principal, www.cosmart.com.ar)
 
+## 04/12 — Landings de Estrategia por perfil (pedido de Vaneh)
+- `estrategia.html` (→ /estrategia, página principal con 4 tarjetas) + `estrategia/artistas.html`, `bienestar.html`, `profesionales.html`, `negocios.html` (→ /estrategia/<perfil>, sin barra final). Textos aprobados por Vaneh el 04/12. Imágenes en `images/estrategia/` (`<perfil>.jpg` portada con morocha y `<perfil>-2.jpg` variante rubia; el logo COSMART va integrado en un objeto de la escena: cuadro, taza, cartel, bolsa).
+- Formulario = el de Brújula: POST `https://cosmart-training.conglomeradocosmart.workers.dev/brujula/lead` con `servicio:'Estrategia y plan de marketing'` y `otras:'Perfil: … (landing /estrategia/<perfil>)'`. Evento `lead_estrategia`.
+- Supuestos de Vaneh pendientes de confirmar: plan de 90 días, 4 pasos, sin precio.
+- Las páginas se generan con un script local (no está en el repo): si hay que cambiar texto, editar el HTML directo.
+- Sitemap y `llms.txt` actualizados. Cada perfil tiene Service + FAQPage + BreadcrumbList en JSON-LD.
+
 ## 03/12 — Home (`index.html`) rediseñada: estilo Training + AI Operating System (pedido de Vaneh, varias rondas de propuestas)
 - **Archivos:** `index.html` (conserva el `<head>` anterior: alarma anticlon, SEO, hreflang, OG, ld+json, favicons; y los scripts ct-track, cookie-banner y hm.js) + `home/home.css` + `home/home.js`. Ya no hay imágenes en base64 dentro del HTML.
 - **Estructura:** sin pantalla de carga (Vaneh pidió que entre directo) → portada con la palabra que se escribe sola (propósito / estrategia / identidad, con degradé) y la órbita del "COSMART AI OS" con los 9 puertos clicables (a la derecha en escritorio, debajo del título en el celu) → franja azul de datos (10+ años, 7:1, 360°, 31k) → AI OS como "documento maestro" color arena → biblioteca 3D de Training con flechas (portadas de la tienda, borde rojo) + chatbot del AI OS → "Cada puerto, una especialidad" (palabras grandes; escritorio: hover cambia la ficha de la derecha; celu: acordeón con el scroll, uno abierto a la vez) → Liderazgo 360° → frase de Vaneh → Faro VIP → "Ver programas".

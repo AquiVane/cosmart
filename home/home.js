@@ -47,14 +47,14 @@ var PORTS = [
 ];
 
 var PRODUCTS = {
-  sistema:  {tag:'Guía · IA', title:'System Operating IA', text:'32 páginas y plantilla editable para que la IA escriba con tu voz, tu oferta y tus reglas.', img:T+'/images/producto-guia-ia-marca/01-principal.webp', url:T+'/hace-que-la-ia-escriba-como-tu-marca', cta:'Ver guía'},
-  ia:       {tag:'Curso · IA', title:'IA para Emprendedores', text:'El documento maestro de tu marca aplicado a imágenes, textos de venta, mails y una semana de trabajo.', img:T+'/images/producto-iaprincipiantes/01-principal.webp', url:T+'/iaprincipiantes', cta:'Ver programa'},
-  primera:  {tag:'Guía · IA', title:'Tu primera vez con la IA', text:'Un banco de respuestas para atender a tus clientas, con plan de 7 días y 8 prompts.', img:T+'/images/producto-tu-primera-vez-con-la-ia/01-principal.webp', url:T+'/tu-primera-vez-con-la-ia', cta:'Ver guía'},
-  plan:     {tag:'Guía · Marketing', title:'Tu primer plan de marketing en una hoja', text:'Oferta, público, canales y una meta para los próximos 30 días.', img:T+'/images/producto-tu-plan-de-marketing-en-una-hoja/01-principal.webp', url:T+'/tu-plan-de-marketing-en-una-hoja', cta:'Ver guía'},
-  precio:   {tag:'E-book · Negocio', title:'La P de precio', text:'Calculá precios y prepará tus negociaciones. Pensado para leer en el celular.', img:T+'/images/producto-la-p-de-precio/01-principal.webp', url:T+'/precio', cta:'Ver e-book'},
-  contenido:{tag:'Curso · Contenido', title:'Estrategia de Contenido 2026/27', text:'Ideas, formatos validados en Instagram y TikTok y tu asistente de IA.', img:T+'/images/producto-contenidosrrss/01-principal.webp', url:T+'/contenidosrrss', cta:'Ver curso'},
-  ganadores:{tag:'Curso · E-commerce', title:'Productos Ganadores', text:'El sistema para elegir qué vender antes de invertir.', img:T+'/images/producto-productosganadores/01-principal.webp', url:T+'/productos-ganadores', cta:'Ver curso'},
-  apps:     {tag:'Cuaderno · IA', title:'Crea apps con IA sin saber programar', text:'El método 4D para crear tu primera app con IA.', img:T+'/images/producto-crea-apps-con-ia-sin-saber-programar/01-principal.webp', url:T+'/crea-apps-con-ia-sin-saber-programar', cta:'Ver cuaderno'}
+  sistema:  {tag:'Guía · IA', title:'System Operating IA', text:'32 páginas y plantilla editable para que la IA escriba con tu voz, tu oferta y tus reglas.', img:'/home/img/programas/guia-ia-marca.webp', url:T+'/hace-que-la-ia-escriba-como-tu-marca', cta:'Ver guía'},
+  ia:       {tag:'Curso · IA', title:'IA para Emprendedores', text:'El documento maestro de tu marca aplicado a imágenes, textos de venta, mails y una semana de trabajo.', img:'/home/img/programas/iaprincipiantes.webp', url:T+'/iaprincipiantes', cta:'Ver programa'},
+  primera:  {tag:'Guía · IA', title:'Tu primera vez con la IA', text:'Un banco de respuestas para atender a tus clientas, con plan de 7 días y 8 prompts.', img:'/home/img/programas/tu-primera-vez-con-la-ia.webp', url:T+'/tu-primera-vez-con-la-ia', cta:'Ver guía'},
+  plan:     {tag:'Guía · Marketing', title:'Tu primer plan de marketing en una hoja', text:'Oferta, público, canales y una meta para los próximos 30 días.', img:'/home/img/programas/tu-plan-de-marketing-en-una-hoja.webp', url:T+'/tu-plan-de-marketing-en-una-hoja', cta:'Ver guía'},
+  precio:   {tag:'E-book · Negocio', title:'La P de precio', text:'Calculá precios y prepará tus negociaciones. Pensado para leer en el celular.', img:'/home/img/programas/la-p-de-precio.webp', url:T+'/precio', cta:'Ver e-book'},
+  contenido:{tag:'Curso · Contenido', title:'Estrategia de Contenido 2026/27', text:'Ideas, formatos validados en Instagram y TikTok y tu asistente de IA.', img:'/home/img/programas/contenidosrrss.webp', url:T+'/contenidosrrss', cta:'Ver curso'},
+  ganadores:{tag:'Curso · E-commerce', title:'Productos Ganadores', text:'El sistema para elegir qué vender antes de invertir.', img:'/home/img/programas/productosganadores.webp', url:T+'/productos-ganadores', cta:'Ver curso'},
+  apps:     {tag:'Cuaderno · IA', title:'Crea apps con IA sin saber programar', text:'El método 4D para crear tu primera app con IA.', img:'/home/img/programas/crea-apps-con-ia-sin-saber-programar.webp', url:T+'/crea-apps-con-ia-sin-saber-programar', cta:'Ver cuaderno'}
 };
 var SHELF = ['sistema','ia','primera','plan','precio','contenido','ganadores','apps'];
 

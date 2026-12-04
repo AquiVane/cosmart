@@ -1,0 +1,5 @@
+{
+  "name": "cosmart-sitio",
+  "private": true,
+  "scripts": { "test": "node --test tests/seo-links.test.js", "test:live": "LIVE=1 node --test tests/seo-links.test.js" }
+}

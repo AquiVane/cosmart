@@ -1,8 +1,11 @@
 # HANDOFF — cosmart (sitio principal, www.cosmart.com.ar)
 
-## 03/12 (noche) — SEO: todo a www, sin hreflang, catálogo Training en texto, pruebas (rama `claude/seo-www-hreflang-training-links`, PR en borrador, sin mergear)
-- Detalle y checklist: `docs/REVISION-SEO-03-12-2026.md`. Pruebas: `npm test` (locales) y `npm run test:live` (producción, después del deploy).
-- El pendiente SEO de abajo (canonical/sitemap sin www) quedó resuelto en la rama. Pendiente fuera del repo: sitemap de la Bitácora y OAI-SearchBot en Cloudflare (manual).
+## 04/12 — Landings de Estrategia por perfil (pedido de Vaneh)
+- `estrategia.html` (→ /estrategia, página principal con 4 tarjetas) + `estrategia/artistas.html`, `bienestar.html`, `profesionales.html`, `negocios.html` (→ /estrategia/<perfil>, sin barra final). Textos aprobados por Vaneh el 04/12. Imágenes en `images/estrategia/` (`<perfil>.jpg` portada con morocha y `<perfil>-2.jpg` variante rubia; el logo COSMART va integrado en un objeto de la escena: cuadro, taza, cartel, bolsa).
+- Formulario = el de Brújula: POST `https://cosmart-training.conglomeradocosmart.workers.dev/brujula/lead` con `servicio:'Estrategia y plan de marketing'` y `otras:'Perfil: … (landing /estrategia/<perfil>)'`. Evento `lead_estrategia`.
+- Supuestos de Vaneh pendientes de confirmar: plan de 90 días, 4 pasos, sin precio.
+- Las páginas se generan con un script local (no está en el repo): si hay que cambiar texto, editar el HTML directo.
+- Sitemap y `llms.txt` actualizados. Cada perfil tiene Service + FAQPage + BreadcrumbList en JSON-LD.
 
 ## 03/12 — Home (`index.html`) rediseñada: estilo Training + AI Operating System (pedido de Vaneh, varias rondas de propuestas)
 - **Archivos:** `index.html` (conserva el `<head>` anterior: alarma anticlon, SEO, hreflang, OG, ld+json, favicons; y los scripts ct-track, cookie-banner y hm.js) + `home/home.css` + `home/home.js`. Ya no hay imágenes en base64 dentro del HTML.

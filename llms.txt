@@ -10,6 +10,11 @@
 - [App de Calendario](https://apps.cosmart.com.ar/calendario): calendario de contenidos y links para redes (suscripción).
 
 ## Bitácora
+- [Estrategia y plan de marketing a tu medida](https://www.cosmart.com.ar/estrategia): servicio de Vaneh Fernández para ganar más dinero y más tiempo, con formulario de contacto.
+- [Estrategia para artistas](https://www.cosmart.com.ar/estrategia/artistas)
+- [Estrategia para profesionales del bienestar](https://www.cosmart.com.ar/estrategia/bienestar)
+- [Estrategia para profesionales](https://www.cosmart.com.ar/estrategia/profesionales)
+- [Estrategia para dueños de negocio](https://www.cosmart.com.ar/estrategia/negocios)
 - [Bitácora COSMART](https://www.cosmart.com.ar/bitacora): artículos de estrategia de marketing, apps con IA y cómo ganar más dinero y más tiempo.
 - [Listado actualizado para IAs](https://www.cosmart.com.ar/bitacora/llms.txt)
 - [RSS](https://www.cosmart.com.ar/bitacora/rss.xml)

@@ -99,11 +99,12 @@ function link(text, href, blank, cls){
 
 /* ---------- Puertos ----------
    Escritorio: al pasar el mouse (o tocar) cambia la ficha de la derecha.
-   Celu: la sección queda fija mientras bajás; la rueda de nombres avanza y la ficha cambia, sin que la página salte. */
+   Celu: fila de nombres para tocar + tarjetas que se deslizan de costado (no toca el scroll de la página). */
 (function(){
-  var scroller = document.getElementById('portsScroll'), list = document.getElementById('ports');
+  var list = document.getElementById('ports');
   var inner = document.querySelector('#ficha-puerto .sheet-in');
   var arts = [].slice.call(list.querySelectorAll('.port')), n = arts.length;
+  var track = document.getElementById('portTrack'), cards = [].slice.call(track.querySelectorAll('.pcard'));
   var wide = matchMedia('(min-width: 900px)'), hover = matchMedia('(hover: hover)');
   function fill(p, i){
     inner.innerHTML = '<div class="sheet-head"><span class="sheet-ico">' + svg(p.id) + '</span><span class="sheet-count"><b>' + ('0' + (i + 1)).slice(-2) + '</b> / ' + ('0' + n).slice(-2) + '</span></div><small></small><h3></h3><p></p><ul></ul><div class="btns"></div>';
@@ -117,39 +118,40 @@ function link(text, href, blank, cls){
     bt.appendChild(link('Ver más de ' + p.name, p.url, true, 'btn btn-ghost'));
   }
   var cur = 0, swapT = null;
+  function mark(i){ arts.forEach(function(a, j){ a.classList.toggle('open', j === i); }); }
+  /* Escritorio */
   function show(i){
     if (i === cur) return;
-    cur = i;
-    arts.forEach(function(a, j){ a.classList.toggle('open', j === i); });
-    list.style.setProperty('--cur', i);
+    cur = i; mark(i);
     clearTimeout(swapT);
     if (RM) fill(PORTS[i], i);
     else { inner.classList.add('swap'); swapT = setTimeout(function(){ fill(PORTS[i], i); inner.classList.remove('swap'); }, 180); }
   }
-  list.style.setProperty('--cur', 0);
-  /* Celu: el avance depende de cuánto bajaste dentro de la sección */
-  function step(){ return innerHeight * 0.42; }
-  function onScroll(){
-    ticking = false;
-    if (wide.matches) return;
-    var top = scroller.getBoundingClientRect().top;
-    var i = Math.max(0, Math.min(n - 1, Math.floor((60 - top) / step() + 0.15)));
-    show(i);
+  /* Celu */
+  function stepW(){ return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth; }
+  function goCard(i){ i = Math.max(0, Math.min(n - 1, i)); track.scrollTo({left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: RM ? 'auto' : 'smooth'}); }
+  function syncTabs(i){
+    if (i === cur && arts[i].classList.contains('open')) return;
+    cur = i; mark(i);
+    document.getElementById('pNum').textContent = ('0' + (i + 1)).slice(-2) + ' / ' + ('0' + n).slice(-2);
+    var t = arts[i];   /* centra el nombre en la fila, solo de costado */
+    list.scrollTo({left: t.offsetLeft - (list.clientWidth - t.offsetWidth) / 2, behavior: RM ? 'auto' : 'smooth'});
   }
   var ticking = false;
-  addEventListener('scroll', function(){ if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive: true});
-  addEventListener('resize', onScroll);
+  track.addEventListener('scroll', function(){
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function(){ ticking = false; if (!wide.matches) syncTabs(Math.round(track.scrollLeft / stepW())); });
+  }, {passive: true});
+  document.getElementById('pPrev').onclick = function(){ goCard(cur - 1); };
+  document.getElementById('pNext').onclick = function(){ goCard(cur + 1); };
   arts.forEach(function(a, i){
     var b = a.querySelector('.top');
-    b.addEventListener('click', function(){
-      if (wide.matches) { show(i); return; }
-      var y = scroller.getBoundingClientRect().top + scrollY + i * step() + 2;
-      window.scrollTo({top: y, behavior: RM ? 'auto' : 'smooth'});
-    });
+    b.addEventListener('click', function(){ if (wide.matches) show(i); else goCard(i); });
     b.addEventListener('mouseenter', function(){ if (wide.matches && hover.matches) show(i); });
     b.addEventListener('focus', function(){ if (wide.matches) show(i); });
   });
-  onScroll();
+  function sync(){ if (wide.matches) { var c = cur; cur = -1; show(c); } else { var c2 = cur; cur = -1; syncTabs(c2 < 0 ? 0 : c2); } }
+  wide.addEventListener('change', sync);
 })();
 
 /* ---------- Biblioteca 3D con flechas (las portadas ya vienen en el HTML) ---------- */

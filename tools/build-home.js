@@ -28,8 +28,13 @@ const ports = PORTS.map((p, i) =>
   `<article class="port${i === 0 ? ' open' : ''}" id="puerto-${p.id}" data-i="${i}">
   <h3 class="port-h"><button type="button" class="top" aria-controls="ficha-puerto"><span class="n">${two(i + 1)}</span><span class="w">${esc(p.label)}.</span><span class="nm">${esc(p.name)}</span></button></h3>
   <p class="d">${esc(first(p))}</p>
-  <div class="port-detail"><p>${esc(p.desc)}</p><ul>${p.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul><a href="${esc(wa(p))}" ${blank}>Contactar</a> <a href="${esc(p.url)}" ${blank}>Ver más sobre ${esc(p.name)}</a></div>
 </article>`).join('\n');
+
+const cards = PORTS.map((p, i) =>
+  `<article class="pcard sheet" id="ficha-${p.id}" data-i="${i}"><div class="sheet-head"><span class="sheet-ico">${svg(p.id)}</span><span class="sheet-count"><b>${two(i + 1)}</b> / ${two(PORTS.length)}</span></div>` +
+  `<small>${esc(p.name)}</small><p class="pcard-t">${esc(p.label)}</p><p>${esc(p.desc)}</p><ul>` +
+  p.items.map((t, k) => `<li><i>${two(k + 1)}</i><span>${esc(t)}</span></li>`).join('') +
+  `</ul><div class="btns"><a class="btn btn-red" href="${esc(wa(p))}" ${blank}>Contactar</a><a class="btn btn-ghost" href="${esc(p.url)}" ${blank}>Ver más de ${esc(p.name)}</a></div></article>`).join('\n');
 
 const side = `<div class="sheet" id="ficha-puerto" aria-live="polite"><div class="sheet-in">${sheetInner(PORTS[0], 0)}</div></div>`;
 
@@ -45,6 +50,6 @@ function put(name, content) {
   if (!re.test(html)) throw new Error('Falta el marcador gen:' + name + ' en index.html');
   html = html.replace(re, () => '<!--gen:' + name + '-->\n' + content + '\n<!--/gen:' + name + '-->');
 }
-put('orbit', orbit); put('ports', ports); put('side', side); put('books', books); put('info', info);
+put('orbit', orbit); put('cards', cards); put('ports', ports); put('side', side); put('books', books); put('info', info);
 fs.writeFileSync(path.join(root, 'index.html'), html);
 console.log('index.html actualizado: ' + PORTS.length + ' puertos, ' + SHELF.length + ' programas.');

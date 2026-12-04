@@ -249,30 +249,28 @@ h2{font-weight:800;letter-spacing:-.03em}
   .hero-grid .chip,.sec-head[style*="center"] .chip{flex-direction:column;gap:10px}
   .hero-grid .chip{letter-spacing:.14em;font-size:10px}
 
-  /* Puertos en el celu: escenario fijo mientras se baja (rueda de nombres + ficha). Nada cambia de alto: no hay saltos. */
-  .ports-scroll{height:calc(8 * 42vh + 100vh - 60px)}
-  .ports-wrap{position:sticky;top:60px;height:calc(100vh - 60px);display:flex;flex-direction:column;padding-top:6px}
-  .ports{flex:none;height:150px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
-  .port{height:50px;padding:0;border:0;display:flex;align-items:center;transform:translateY(calc((1 - var(--cur, 0)) * 50px));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-  .port.open{opacity:1}
-  .port-h{width:100%}
-  .port .top{align-items:center}
-  .port .w{font-size:clamp(26px,7.6vw,36px)}
-  .port .nm,.port .d{display:none}
-  .ports-side{flex:1;min-height:0}
-  .ports-side .sheet{margin:6px 0 0;padding:20px 20px 18px}
-  .ports-side .sheet-head{display:none}
-  .ports-side .sheet h3{display:none}
-  .ports-side .sheet p{font-size:15px;line-height:1.55;margin-top:6px}
-  .ports-side .sheet ul{margin:14px 0 16px}
-  .ports-side .sheet li{padding:8px 0;font-size:14px}
-  .ports-side .sheet .btns{grid-template-columns:1fr 1fr;justify-content:stretch}
-  .ports-side .sheet .btn{padding:13px 10px}
+  /* Puertos en el celu: nombres en una fila para tocar + tarjetas que se deslizan de costado. El scroll vertical queda libre. */
+  .ports{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 16px;padding:2px 20px}
+  .ports::-webkit-scrollbar{display:none}
+  .port{flex:none;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:0;transition:background .3s,border-color .3s}
+  .port .top{padding:10px 15px;gap:0}
+  .port .n,.port .nm,.port .d{display:none}
+  .port .w{font-size:14.5px;font-weight:600;letter-spacing:0;color:rgba(255,255,255,.8)}
+  .port.open{background:rgba(255,255,255,.08);border-color:rgba(255,138,61,.55)}
+  .ports-side{display:none}
+  .pcard-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:4px 20px 8px;scroll-padding:0 20px}
+  .pcard-track::-webkit-scrollbar{display:none}
+  .pcard{flex:0 0 86%;scroll-snap-align:start;margin:0;padding:22px 20px 20px}
+  .pcard .pcard-t{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:6px 0 10px;background:linear-gradient(90deg,var(--red2),var(--orange),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .pcard p{font-size:15px}
+  .pcard ul{margin:14px 0 18px}
+  .pcard li{padding:9px 0;font-size:14px}
+  .pcard .btns{grid-template-columns:1fr;justify-content:stretch}
+  .pcards-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px;font-size:12px;letter-spacing:.14em;color:rgba(255,255,255,.62)}
+  .arrow-sm{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#fff;font-size:20px;cursor:pointer}
+  .arrow-sm:active{transform:scale(.92)}
 }
-@media(max-width:899px) and (max-height:700px){
-  .ports{height:100px}
-  .ports-side .sheet li:nth-child(n+3){display:none}
-}
+
 
 /* Ficha */
 .sheet{position:relative;margin:14px 0 22px;padding:26px 22px 24px;border-radius:28px;border:1px solid transparent;overflow:hidden;
@@ -356,15 +354,5 @@ h2{font-weight:800;letter-spacing:-.03em}
 nav img,footer img,.doc-head img{width:auto}
 .foot-h{color:#fff;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;font-weight:700}
 
-/* Catálogo de Training en texto (enlaces legibles sin carrusel) */
-.tr-list{display:grid;grid-template-columns:1fr;gap:18px;margin-top:26px;text-align:left}
-@media(min-width:760px){.tr-list{grid-template-columns:1.4fr 1fr}}
-.tr-list>div{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:18px 20px;color:#fff}
-.tr-list h3{margin:0 0 10px;font-size:1.05rem;color:#fff}
-.tr-list ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.tr-list a{display:flex;flex-direction:column;gap:2px;padding:10px 4px;min-height:44px;color:#fff;text-decoration:none;border-bottom:1px solid var(--border)}
-.tr-list li:last-child a{border-bottom:0}
-.tr-list a span{font-weight:600}
-.tr-list a small{color:var(--muted)}
-.tr-list a:hover span,.tr-list a:focus-visible span{text-decoration:underline;text-underline-offset:4px}
-.tr-list a:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+/* Tarjetas de puertos: solo en el celu */
+@media(min-width:900px){.pcards{display:none}}

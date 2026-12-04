@@ -34,7 +34,7 @@ const ports = PORTS.map((p, i) =>
 const side = `<div class="sheet" id="ficha-puerto" aria-live="polite"><div class="sheet-in">${sheetInner(PORTS[0], 0)}</div></div>`;
 
 const books = SHELF.map((k, i) => { const b = PRODUCTS[k];
-  return `<a class="book" href="${esc(b.url)}" ${blank} data-k="${k}"><img src="${esc(b.img)}" alt="${esc(b.title)}" width="1440" height="1080"${i < 3 ? '' : ' loading="lazy"'} decoding="async"></a>`; }).join('\n');
+  return `<a class="book" href="${esc(b.url)}" ${blank} data-k="${k}"><img src="${esc(b.img)}" alt="${esc(b.title)}" width="720" height="540"${i < 3 ? '' : ' loading="lazy"'} decoding="async"></a>`; }).join('\n');
 const b0 = PRODUCTS[SHELF[0]];
 const info = `<span class="tag">${esc(b0.tag)}</span><h3>${esc(b0.title)}</h3><p>${esc(b0.text)}</p>
       <a class="btn btn-red" ${blank} href="${esc(b0.url)}">${esc(b0.cta)} →</a>`;

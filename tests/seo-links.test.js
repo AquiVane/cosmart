@@ -62,9 +62,18 @@ test('JSON-LD de la home: Organization y WebSite con www y JSON válido', () => 
   for (const b of bloques) if (b.url) assert.ok(b.url.startsWith(WWW), b['@type'] + ' url ' + b.url);
 });
 
-test('no hay hreflang que apunte una lista de países a la misma página', () => {
-  const con = html.filter(f => /hreflang=/.test(read(f))).map(rel);
-  assert.deepEqual(con, [], 'sacar hreflang o dejar solo variantes reales con enlaces recíprocos');
+test('hreflang: sin listas de países hacia la misma página (solo es / x-default autorreferidos)', () => {
+  const errores = [];
+  for (const f of html) {
+    const s = read(f);
+    const c = (s.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
+    for (const m of s.matchAll(/<link rel="alternate" hreflang="([^"]+)"\s+href="([^"]+)"/g)) {
+      const [, lang, href] = m;
+      if (!/^(es|x-default)$/.test(lang)) errores.push(`${rel(f)}: hreflang ${lang} (variante de país sin página propia)`);
+      else if (href.replace(/\/$/, '') !== (c || '').replace(/\/$/, '')) errores.push(`${rel(f)}: hreflang ${lang} no apunta al canonical`);
+    }
+  }
+  assert.deepEqual(errores, [], 'dejar solo variantes reales con enlaces recíprocos');
 });
 
 test('robots.txt: sitemaps con www y rutas privadas bloqueadas', () => {

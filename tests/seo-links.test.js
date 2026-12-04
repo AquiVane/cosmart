@@ -154,6 +154,11 @@ test('home: scripts y CSS locales con versión (?v=) y existentes', () => {
   }
 });
 
+test('home: el CSS del catálogo de Training existe (no se pierde en un merge)', () => {
+  assert.match(read(path.join(root, 'home/home.css')), /\.tr-list\s*\{/);
+  assert.match(home, /<script type="application\/ld\+json">[^<]*"@type":"WebSite"/);
+});
+
 test('llms.txt: enlaces del dominio con www', () => {
   const l = read(path.join(root, 'llms.txt'));
   assert.ok(!/https?:\/\/cosmart\.com\.ar/.test(l));

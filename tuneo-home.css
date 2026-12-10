@@ -1,6 +1,6 @@
 /* Tuneo "onda de la home" para páginas internas de cosmart.com.ar (Fractional CMO, Brújula…).
    Se carga DESPUÉS del <style> de cada página. Solo estilo: no toca textos ni links.
-   Reglas de Vaneh (10/12/2026): íconos y bordes de las cards en ROJO (nunca naranja ni celeste, tampoco al pasar el mouse). */
+   Reglas de Vaneh (10/12/2026): borde de las cards en ROJO al pasar el mouse (nunca naranja ni celeste); íconos de línea blanca, sin relleno ni color. */
 :root { --dark:#060f22; --red2:#ff2a36; --orange:#ff8a3d; --skyl:#6fc3ff; --glass:rgba(255,255,255,.05); --borde:rgba(255,255,255,.1); --rojo-borde:rgba(255,42,54,.6); }
 body { font-family:'Inter','DM Sans',system-ui,-apple-system,sans-serif; background:var(--dark); -webkit-font-smoothing:antialiased; }
 .blob { position:fixed; width:340px; height:340px; border-radius:50%; filter:blur(100px); opacity:.28; z-index:-1; pointer-events:none; animation:tfloat 16s ease-in-out infinite alternate; }
@@ -59,15 +59,15 @@ body { font-family:'Inter','DM Sans',system-ui,-apple-system,sans-serif; backgro
 .service-card::before { background:linear-gradient(90deg,#E3000F,var(--red2)) !important; }
 .auditoria-card { border-color:rgba(255,42,54,.35) !important; }
 
-/* Íconos: siempre rojos (también al pasar el mouse), nunca celestes */
+/* Íconos: línea blanca fina, SIN relleno ni color (pedido de Vaneh 10/12/2026); el rojo queda solo en el borde de la card al pasar el mouse */
 .perfil-icon, .service-icon, .razon-check, .cliente-icon, .service-card:nth-child(n) .service-icon {
-  background:rgba(227,0,15,.14) !important; border:1px solid rgba(255,42,54,.38) !important; color:#ff6b73 !important;
+  background:transparent !important; border:1px solid rgba(255,255,255,.2) !important; color:rgba(255,255,255,.85) !important;
 }
-.perfil-icon svg, .service-icon svg, .razon-check svg, .footer-link svg { stroke:#ff6b73 !important; }
-.paso-num { border-color:rgba(255,42,54,.45) !important; }
+.perfil-icon svg, .service-icon svg, .razon-check svg, .footer-link svg { stroke:rgba(255,255,255,.88) !important; }
+.paso-num { border-color:rgba(255,255,255,.2) !important; }
 .perfil-card:hover .perfil-icon, .service-card:hover .service-icon, .razon-item:hover .razon-check, .cliente-item:hover .cliente-icon,
 .perfil-card:hover .perfil-icon svg, .service-card:hover .service-icon svg, .razon-item:hover .razon-check svg {
-  background:rgba(227,0,15,.22) !important; border-color:var(--red2) !important; stroke:#ff6b73 !important; color:#ff6b73 !important;
+  background:transparent !important; border-color:rgba(255,255,255,.35) !important; stroke:rgba(255,255,255,.88) !important; color:rgba(255,255,255,.85) !important;
 }
 
 /* Etiquetas y chips */

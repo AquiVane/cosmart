@@ -152,6 +152,16 @@ function link(text, href, blank, cls){
   });
   function sync(){ if (wide.matches) { var c = cur; cur = -1; show(c); } else { var c2 = cur; cur = -1; syncTabs(c2 < 0 ? 0 : c2); } }
   wide.addEventListener('change', sync);
+  /* Escritorio: pasa solo a la siguiente cada tanto. Se frena si el mouse está sobre la lista o la ficha (o hay foco adentro) y solo corre cuando la sección se ve. */
+  var wrap = list.closest('.ports-wrap') || list, autoT = null, hold = false, seen = false;
+  function autoStop(){ clearInterval(autoT); autoT = null; }
+  function autoGo(){ if (autoT || RM || hold || !seen || !wide.matches) return; autoT = setInterval(function(){ if (wide.matches && !hold) show((cur + 1) % n); }, 4500); }
+  wrap.addEventListener('mouseenter', function(){ hold = true; autoStop(); });
+  wrap.addEventListener('mouseleave', function(){ hold = false; autoGo(); });
+  wrap.addEventListener('focusin', function(){ hold = true; autoStop(); });
+  wrap.addEventListener('focusout', function(){ hold = false; autoGo(); });
+  wide.addEventListener('change', function(){ autoStop(); autoGo(); });
+  new IntersectionObserver(function(es){ seen = es[0].isIntersecting; if (seen) autoGo(); else autoStop(); }, {threshold: .3}).observe(wrap);
 })();
 
 /* ---------- Biblioteca 3D con flechas (las portadas ya vienen en el HTML) ---------- */

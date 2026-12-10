@@ -1,0 +1,97 @@
+/* Tuneo "onda de la home" para páginas internas de cosmart.com.ar (Fractional CMO, Brújula…).
+   Se carga DESPUÉS del <style> de cada página. Solo estilo: no toca textos ni links.
+   Reglas de Vaneh (10/12/2026): borde de las cards en ROJO al pasar el mouse (nunca naranja ni celeste); íconos de línea blanca, sin relleno ni color. */
+:root { --dark:#060f22; --red2:#ff2a36; --orange:#ff8a3d; --skyl:#6fc3ff; --glass:rgba(255,255,255,.05); --borde:rgba(255,255,255,.1); --rojo-borde:rgba(255,42,54,.6); }
+body { font-family:'Inter','DM Sans',system-ui,-apple-system,sans-serif; background:var(--dark); -webkit-font-smoothing:antialiased; }
+.blob { position:fixed; width:340px; height:340px; border-radius:50%; filter:blur(100px); opacity:.28; z-index:-1; pointer-events:none; animation:tfloat 16s ease-in-out infinite alternate; }
+.blob.b1 { background:#E3000F; top:-140px; right:-160px; }
+.blob.b2 { background:#2f6bff; bottom:-160px; left:-180px; animation-delay:-8s; }
+@keyframes tfloat { to { transform:translate(-50px,70px) scale(1.12); } }
+@keyframes tshine { to { background-position:300% 0; } }
+
+/* Degradado animado en palabras destacadas y números */
+.hero h1 .accent, .section-title .accent, h2 .accent, .stat-num, .paso-num, .cta-title span, .auditoria-card h2 span {
+  background:linear-gradient(90deg,var(--red2),var(--orange),var(--skyl),var(--orange),var(--red2));
+  background-size:300% 100%; -webkit-background-clip:text; background-clip:text;
+  color:transparent !important; -webkit-text-fill-color:transparent; animation:tshine 7s linear infinite;
+}
+
+/* Títulos: Inter pesado y apretado */
+.hero h1, .section-title, .que-es-text h2, .porque-text h2, .cta-title, .auditoria-card h2 {
+  font-family:'Inter',system-ui,sans-serif !important; font-weight:800 !important; letter-spacing:-.04em !important; line-height:1.04 !important;
+}
+.hero h1 { font-size:clamp(2.6rem,6.4vw,4.8rem) !important; }
+.que-es-card h3, .paso-card h3, .perfil-card h3, .service-card h3, .razon-item-content h4, .ecosistema-box h3 { letter-spacing:-.02em; font-weight:700; }
+
+/* Navbar de vidrio + botones píldora rojos */
+.navbar { background:rgba(6,15,34,.72); border-bottom:1px solid var(--borde); }
+.navbar-cta, .hero-cta, .cta-btn, .form-submit {
+  border-radius:999px !important; background:linear-gradient(180deg,#f01420,#c4000d) !important;
+  box-shadow:0 10px 28px -8px rgba(227,0,15,.65) !important; border:1px solid rgba(255,255,255,.18) !important; color:#fff !important;
+}
+.navbar-cta:hover, .hero-cta:hover, .cta-btn:hover, .form-submit:hover { transform:translateY(-2px); box-shadow:0 16px 36px -8px rgba(227,0,15,.8) !important; }
+.service-btn { border-radius:999px !important; border:1.5px solid rgba(255,42,54,.5) !important; color:#fff !important; background:transparent !important; }
+.service-btn:hover { background:rgba(227,0,15,.18) !important; border-color:var(--red2) !important; color:#fff !important; }
+
+/* Fondos de sección: transparentes, se ven las luces */
+.hero, .que-es-section, .como-section, .para-quien-section, .porque-section, .cta-section, .footer,
+.services-section, .auditoria-section, .sobre-section { background:transparent !important; }
+.hero::before, .cta-section::before { background:radial-gradient(ellipse 60% 50% at 80% 30%,rgba(47,107,255,.16),transparent 70%),radial-gradient(ellipse 50% 40% at 10% 90%,rgba(227,0,15,.10),transparent 70%) !important; }
+.que-es-section, .para-quien-section, .cta-section, .services-section, .auditoria-section, .sobre-section { border-top:1px solid var(--borde); }
+
+/* Etiquetas tipo "chip" de la home */
+.hero-eyebrow, .section-label {
+  background:none !important; border:0 !important; padding:0 !important; border-radius:0 !important;
+  color:var(--red2) !important; font-size:11px !important; font-weight:700 !important; letter-spacing:.16em !important; text-transform:uppercase;
+  display:inline-flex; align-items:center; gap:10px;
+}
+.hero-eyebrow::before, .section-label::before { content:""; width:28px; height:1px; background:linear-gradient(90deg,var(--red2),var(--orange),var(--skyl)); }
+
+/* Tarjetas de vidrio: borde rojo al pasar el mouse */
+.que-es-card, .paso-card, .perfil-card, .razon-item, .ecosistema-box, .cliente-item, .service-card, .auditoria-card {
+  background:var(--glass) !important; border:1px solid var(--borde) !important; border-radius:20px !important;
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); box-shadow:none !important;
+  transition:transform .3s,border-color .3s,background .3s;
+}
+.que-es-card:hover, .paso-card:hover, .perfil-card:hover, .razon-item:hover, .cliente-item:hover, .service-card:hover {
+  transform:translateY(-4px); border-color:var(--rojo-borde) !important; background:rgba(255,255,255,.075) !important;
+}
+.service-card::before { background:linear-gradient(90deg,#E3000F,var(--red2)) !important; }
+.auditoria-card { border-color:rgba(255,42,54,.35) !important; }
+
+/* Íconos: línea blanca fina, SIN relleno ni color (pedido de Vaneh 10/12/2026); el rojo queda solo en el borde de la card al pasar el mouse */
+.perfil-icon, .service-icon, .razon-check, .cliente-icon, .service-card:nth-child(n) .service-icon {
+  background:transparent !important; border:1px solid rgba(255,255,255,.2) !important; color:rgba(255,255,255,.85) !important;
+}
+.perfil-icon svg, .service-icon svg, .razon-check svg, .footer-link svg { stroke:rgba(255,255,255,.88) !important; }
+.paso-num { border-color:rgba(255,255,255,.2) !important; }
+.perfil-card:hover .perfil-icon, .service-card:hover .service-icon, .razon-item:hover .razon-check, .cliente-item:hover .cliente-icon,
+.perfil-card:hover .perfil-icon svg, .service-card:hover .service-icon svg, .razon-item:hover .razon-check svg {
+  background:transparent !important; border-color:rgba(255,255,255,.35) !important; stroke:rgba(255,255,255,.88) !important; color:rgba(255,255,255,.85) !important;
+}
+
+/* Etiquetas y chips */
+.perfil-tag, .eco-tag, .skill-tag, .service-tag {
+  background:rgba(255,255,255,.07) !important; border:1px solid var(--borde) !important; color:rgba(255,255,255,.85) !important; border-radius:999px !important;
+}
+.skill-tag:hover { background:rgba(227,0,15,.16) !important; border-color:var(--rojo-borde) !important; color:#fff !important; }
+.stat-label, .hero-sub, .section-desc, .que-es-text p, .paso-card p, .perfil-card p, .razon-item-content p, .service-card p, .sobre-intro { color:rgba(255,255,255,.72) !important; }
+.hero-stats { border-top:1px solid var(--borde); }
+
+/* Brújula: foto y etiqueta */
+.hero-photo-ring::before { background:linear-gradient(135deg,#E3000F 0%,#2f6bff 100%) !important; opacity:.45 !important; }
+.hero-tag { background:rgba(6,15,34,.8) !important; border:1px solid var(--rojo-borde) !important; border-radius:999px !important; backdrop-filter:blur(8px); }
+.hero-tag span { color:var(--red2) !important; }
+.hero-role { color:rgba(255,255,255,.85) !important; }
+
+/* Formulario */
+.form-group label { color:rgba(255,255,255,.75) !important; }
+.form-group input, .form-group textarea, .form-group select { border:1px solid var(--borde) !important; background:rgba(255,255,255,.06) !important; }
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color:var(--red2) !important; background:rgba(227,0,15,.08) !important; }
+
+.footer { border-top:1px solid var(--borde) !important; }
+.footer-link:hover { color:#fff !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .blob, .hero h1 .accent, .section-title .accent, h2 .accent, .stat-num, .paso-num, .cta-title span, .auditoria-card h2 span, .hero-photo-ring::before { animation:none !important; }
+}

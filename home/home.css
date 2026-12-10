@@ -154,9 +154,10 @@ h2{font-weight:800;letter-spacing:-.03em}
 .hero-grid .chip{grid-area:k}.hero-grid h1{grid-area:h}.orbit-area{grid-area:o}.hero-grid .lead{grid-area:l;margin:0 auto}.hero-grid .btns{grid-area:b}
 .orbit{margin:58px auto 62px}
 .tap-hint{text-align:center}
-/* La palabra que se escribe va en su propia línea en el celu */
-.m-br{display:none}
-@media(max-width:899px){.m-br{display:inline}}
+/* La palabra que se escribe va SIEMPRE en su propia línea (celu y escritorio); la línea tiene alto fijo así los botones no se mueven al escribir/borrar */
+.m-br{display:inline}
+#type{display:inline-block;min-height:1.1em;vertical-align:top}
+.hero-grid h1 .caret{vertical-align:-.08em}
 .sat em{font-size:10px;color:rgba(255,255,255,.78)}
 .core{background:radial-gradient(circle at 35% 28%,#ff5a63,#e3000f 52%,#7a0008)}
 .marquee{padding:17px 0;background:linear-gradient(90deg,var(--navy2),var(--tile) 50%,var(--navy2));border-color:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}

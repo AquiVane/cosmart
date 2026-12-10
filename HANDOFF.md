@@ -1,5 +1,11 @@
 # HANDOFF — cosmart (sitio principal, www.cosmart.com.ar)
 
+## 10/12 — «Onda de la home» en la home y las páginas internas (pedido de Vaneh, EN PRODUCCIÓN)
+- **Home:** título con la palabra rotativa (propósito/estrategia/identidad) siempre en el renglón de abajo, con alto fijo (los botones no se mueven); la ficha de «Cada puerto, una especialidad» avanza SOLA en escritorio cada 4,5 s (no se frena con el mouse quieto encima; si la persona elige uno, la cuenta arranca de ahí). Footer: un solo título «Puertos» con los 10 links (sin «Más»). El degradado queda rojo→naranja→celeste (se probó rojo→violeta→azul y a Vaneh no le gustó; se revirtió).
+- **`/fractional-cmo` y `/brujula`:** mismo look (Inter, fondo oscuro con luces, degradado animado, tarjetas de vidrio, botones píldora). Estilos compartidos en `tuneo-home.css` (cargado al final del `<head>` de ambas; cambiar ahí, no en el `<style>` de cada página). Reglas de Vaneh: borde de las cards ROJO al pasar el mouse (nunca naranja ni celeste); íconos de línea blanca fina SIN relleno ni color. Sin cambios de texto.
+- **Pendiente (Vaneh dijo «déjalas así»):** propusimos una identidad distintiva por página (Fractional CMO = rueda de fracciones; Brújula = brújula con puntos cardinales); no se aplicó. Detalles que siguen celestes en Brújula («← Volver a COSMART», «(gratis)», etiquetas de «Sobre mí»): se preguntó si pasarlos a rojo, sin respuesta.
+- Ojo al editar estas páginas: el primer `</head>` del archivo está DENTRO del script anti-clon (`data-anticlon`); insertar siempre en el `</head>` que va solo en su línea.
+
 ## 04/12 — Landings de Estrategia por perfil (pedido de Vaneh)
 - `estrategia.html` (→ /estrategia, página principal con 4 tarjetas) + `estrategia/artistas.html`, `bienestar.html`, `profesionales.html`, `negocios.html` (→ /estrategia/<perfil>, sin barra final). Textos aprobados por Vaneh el 04/12. Imágenes en `images/estrategia/` (`<perfil>.jpg` portada con morocha y `<perfil>-2.jpg` variante rubia; el logo COSMART va integrado en un objeto de la escena: cuadro, taza, cartel, bolsa).
 - Formulario = el de Brújula: POST `https://cosmart-training.conglomeradocosmart.workers.dev/brujula/lead` con `servicio:'Estrategia y plan de marketing'` y `otras:'Perfil: … (landing /estrategia/<perfil>)'`. Evento `lead_estrategia`.

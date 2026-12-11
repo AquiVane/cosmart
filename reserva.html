@@ -59,13 +59,26 @@ h2.t{font-size:clamp(26px,4.4vw,40px);line-height:1.1;margin-bottom:8px;letter-s
 .cards h3{font-size:19px;margin-bottom:6px}.cards p{color:var(--muted);font-size:15px}
 /* Calendario */
 .cal{padding:22px;margin-top:20px}
-.demo-note{display:none;background:rgba(255,210,63,.14);border:1px solid rgba(255,210,63,.4);color:var(--yel);border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:14px}
 .cal h3{font-size:15px;margin:14px 0 8px;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory}
 .day{flex:none;scroll-snap-align:start;min-width:84px;min-height:64px;border-radius:16px;border:2px solid var(--border);background:rgba(255,255,255,.05);color:#fff;font:inherit;cursor:pointer;padding:8px;text-align:center}
 .day b{display:block;font-size:15px;text-transform:capitalize}.day small{color:var(--muted);font-size:12px}
 .day[aria-pressed=true]{border-color:var(--yel);background:rgba(255,210,63,.14)}
 .day:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.mc{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:16px;padding:12px}
+.mc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.mc-top b{font-size:17px;font-weight:800;text-transform:capitalize}
+.mc-top button{width:44px;height:44px;border-radius:99px;border:1px solid var(--border);background:rgba(255,255,255,.06);color:#fff;font:700 20px inherit;cursor:pointer}
+.mc-top button:disabled{opacity:.3;cursor:default}
+.mc-sem,.mc-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.mc-sem span{text-align:center;font-size:12px;font-weight:600;color:var(--muted);padding:4px 0}
+.mc-d{aspect-ratio:1/1;min-height:40px;border-radius:12px;border:1.5px solid transparent;background:transparent;color:#fff;font:600 15px inherit;cursor:pointer;position:relative;padding:0}
+.mc-d.off{color:rgba(255,255,255,.35);cursor:default}
+.mc-d.libre{background:#1A4DAA;border-color:rgba(255,255,255,.45)}
+.mc-d.libre::after{content:'';position:absolute;bottom:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#7fd6a0}
+.mc-d[aria-pressed=true]{background:#fff;color:#091C47;border-color:#fff}
+.mc-d.vacio{visibility:hidden}
+.mc-d:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
 .slot{min-height:52px;border-radius:14px;border:2px solid var(--border);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
 .slot[aria-pressed=true]{border-color:var(--yel);background:var(--yel);color:#0B1220}
@@ -126,10 +139,13 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;marg
   <h2 class="t">Elegí tu horario</h2>
   <p class="sub">Meet de 20 minutos por videollamada. Horarios en hora de Argentina (UTC-3).</p>
   <div class="panel cal" id="cal">
-   <div class="demo-note" id="demoNote">Vista previa con turnos de ejemplo: en la página publicada se muestran los turnos reales y compartidos con el resto del calendario de COSMART.</div>
    <div id="paso1">
     <h3>1 · Día</h3>
-    <div class="days" id="days" role="group" aria-label="Días disponibles"><span class="sub">Cargando turnos…</span></div>
+    <div class="mc" id="mc">
+     <div class="mc-top"><button type="button" id="mcPrev" aria-label="Mes anterior">‹</button><b id="mcTit"></b><button type="button" id="mcNext" aria-label="Mes siguiente">›</button></div>
+     <div class="mc-sem" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+     <div class="mc-g" id="days" role="group" aria-label="Días disponibles"><span class="sub">Cargando turnos…</span></div>
+    </div>
     <h3>2 · Hora</h3>
     <div class="slots" id="slots" role="group" aria-label="Horarios"><span class="sub">Elegí primero un día.</span></div>
     <div class="sel" id="sel"></div>
@@ -159,24 +175,33 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;marg
 <script>
 // Mismo backend y MISMOS turnos que el calendario de COSMART (clave booking:fecha:hora): lo que se reserva acá ocupa el turno en todos lados.
 const API='https://cosmart-training.conglomeradocosmart.workers.dev', TIPO='meet';
-const $=s=>document.querySelector(s);let DATA=[],DEMO=false,SEL={d:null,h:null};
+const $=s=>document.querySelector(s);let DATA=[],SEL={d:null,h:null};
 const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const parse=f=>{const[a,b,c]=f.split('-').map(Number);return new Date(Date.UTC(a,b-1,c,12))};
 const largo=f=>{const d=parse(f);return `${DIAS[d.getUTCDay()]} ${d.getUTCDate()} de ${MES[d.getUTCMonth()]}`};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function demoSlots(){const out=[],d=new Date();d.setUTCDate(d.getUTCDate()+2);let n=0;
- while(out.length<8){const w=d.getUTCDay();if(w===1||w===3){const f=d.toISOString().slice(0,10);out.push({fecha:f,dia:DIAS[w],turnos:[{hora:'14:00',disponible:n%3!==1},{hora:'15:00',disponible:n%2===0}]});n++}d.setUTCDate(d.getUTCDate()+1)}return out}
 async function load(){
- try{const c=new AbortController();setTimeout(()=>c.abort(),6000);const r=await fetch(`${API}/asesoria/slots?weeks=8`,{signal:c.signal});if(!r.ok)throw 0;DATA=(await r.json()).slots||[];DEMO=false}
- catch(e){DATA=demoSlots();DEMO=true}
- $('#demoNote').style.display=DEMO?'block':'none';renderDays()}
+ try{const c=new AbortController();const to=setTimeout(()=>c.abort(),15000);const r=await fetch(`${API}/asesoria/slots?weeks=8`,{signal:c.signal});clearTimeout(to);if(!r.ok)throw 0;DATA=(await r.json()).slots||[];renderDays()}
+ catch(e){DATA=[];$('#days').innerHTML='<span class="sub" style="grid-column:1/-1">No pudimos cargar los turnos. <a href="#" id="reintentar" style="color:var(--yel);font-weight:700">Reintentar</a> o escribime por WhatsApp.</span>';const r=$('#reintentar');if(r)r.onclick=ev=>{ev.preventDefault();$('#days').innerHTML='<span class="sub" style="grid-column:1/-1">Cargando turnos…</span>';load()}}}
+let VY,VM;const MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function initMes(){const f=(DATA.find(s=>s.turnos.some(t=>t.disponible))||DATA[0]||{}).fecha;const d=f?parse(f):new Date();VY=d.getUTCFullYear();VM=d.getUTCMonth()}
 function renderDays(){const el=$('#days');const ok=DATA.filter(s=>s.turnos.some(t=>t.disponible));
- if(!ok.length){el.innerHTML='<span class="sub">Por ahora no hay turnos libres. Escribime por WhatsApp y lo resolvemos.</span>';return}
- el.innerHTML=DATA.map(s=>{const d=parse(s.fecha),libre=s.turnos.some(t=>t.disponible);
-  return `<button type="button" class="day" data-f="${s.fecha}" aria-pressed="${SEL.d===s.fecha}" ${libre?'':'disabled'}><b>${DIAS[d.getUTCDay()].slice(0,3)}</b><small>${d.getUTCDate()} ${MES[d.getUTCMonth()]}</small></button>`}).join('')}
+ if(!ok.length){el.innerHTML='<span class="sub" style="grid-column:1/-1">Por ahora no hay turnos libres. Escribime por WhatsApp y lo resolvemos.</span>';$('#mcTit').textContent='';return}
+ if(VY==null)initMes();
+ const map={};DATA.forEach(s=>map[s.fecha]=s.turnos.some(t=>t.disponible));
+ const fechas=DATA.map(s=>s.fecha).sort(),a=parse(fechas[0]),z=parse(fechas[fechas.length-1]);
+ $('#mcPrev').disabled=VY*12+VM<=a.getUTCFullYear()*12+a.getUTCMonth();$('#mcNext').disabled=VY*12+VM>=z.getUTCFullYear()*12+z.getUTCMonth();
+ $('#mcTit').textContent=MESL[VM]+' '+VY;
+ const lead=(new Date(Date.UTC(VY,VM,1)).getUTCDay()+6)%7,n=new Date(Date.UTC(VY,VM+1,0)).getUTCDate();let h='';
+ for(let i=0;i<lead;i++)h+='<span class="mc-d vacio"></span>';
+ for(let d=1;d<=n;d++){const f=`${VY}-${String(VM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,libre=map[f]===true;
+  h+=`<button type="button" class="mc-d ${libre?'libre':'off'}" data-f="${f}" aria-pressed="${SEL.d===f}" aria-label="${largo(f)}${libre?', hay horario disponible':', sin turnos'}" ${libre?'':'disabled'}>${d}</button>`}
+ el.innerHTML=h}
+$('#mcPrev').onclick=()=>{VM--;if(VM<0){VM=11;VY--}renderDays()};
+$('#mcNext').onclick=()=>{VM++;if(VM>11){VM=0;VY++}renderDays()};
 function renderSlots(){const s=DATA.find(x=>x.fecha===SEL.d);$('#slots').innerHTML=s?s.turnos.map(t=>`<button type="button" class="slot" data-h="${t.hora}" aria-pressed="${SEL.h===t.hora}" ${t.disponible?'':'disabled'}>${t.hora} hs</button>`).join(''):''}
 function renderSel(){const e=$('#sel');if(SEL.d&&SEL.h){e.style.display='block';e.textContent=`Tu meet: ${largo(SEL.d)} · ${SEL.h} hs (Argentina) · 20 minutos`;$('#form').classList.remove('hidden')}else{e.style.display='none';$('#form').classList.add('hidden')}}
-document.addEventListener('click',e=>{const d=e.target.closest('.day'),s=e.target.closest('.slot');
+document.addEventListener('click',e=>{const d=e.target.closest(".mc-d.libre"),s=e.target.closest('.slot');
  if(d&&!d.disabled){SEL={d:d.dataset.f,h:null};renderDays();renderSlots();renderSel()}
  if(s&&!s.disabled){SEL.h=s.dataset.h;renderSlots();renderSel();$('#form').scrollIntoView({behavior:'smooth',block:'nearest'})}});
 $('#form').addEventListener('submit',async e=>{e.preventDefault();const E=$('#err');E.textContent='';
@@ -187,12 +212,12 @@ $('#form').addEventListener('submit',async e=>{e.preventDefault();const E=$('#er
  if(!$('#ok').checked){E.textContent='Aceptá la Política de Privacidad para continuar.';return}
  const b=$('#go');b.disabled=true;b.textContent='Confirmando…';
  try{
-  if(!DEMO){const r=await fetch(`${API}/asesoria/booking`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo:TIPO,fecha:SEL.d,hora:SEL.h,...v})});
+  {const r=await fetch(`${API}/asesoria/booking`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo:TIPO,fecha:SEL.d,hora:SEL.h,...v})});
    if(r.status===409){await load();SEL.h=null;renderSlots();renderSel();throw new Error('Ese turno se acaba de ocupar. Elegí otro horario.')}
    if(r.status===429)throw new Error('Demasiadas solicitudes. Probá de nuevo mañana.');
    if(!r.ok)throw new Error('No pudimos confirmar el turno. Probá de nuevo o escribime por WhatsApp.')}
   $('#paso1').classList.add('hidden');$('#done').style.display='block';
-  $('#doneTxt').innerHTML=`<b>${esc(largo(SEL.d))} · ${esc(SEL.h)} hs</b> (hora de Argentina). ${DEMO?'(Vista previa: no se envió nada.)':'Te enviamos la confirmación por email con el turno para sumar a tu calendario.'}`;
+  $('#doneTxt').innerHTML=`<b>${esc(largo(SEL.d))} · ${esc(SEL.h)} hs</b> (hora de Argentina). Te enviamos la confirmación por email con el turno para sumar a tu calendario.`;
   $('#done').scrollIntoView({behavior:'smooth',block:'center'})
  }catch(x){E.textContent=x.message||'Error. Probá de nuevo.';b.disabled=false;b.textContent='Confirmar mi meet'}});
 load();

@@ -63,3 +63,6 @@
 
 ## 11/12 — `/reserva` con calendario mensual (como «Agenda tu llamada»)
 - `reserva.html`: los días pasan de tarjetas a calendario mensual (clases `mc-*`, flechas de mes, punto verde en los días con turno libre). Se **sacó la leyenda «Vista previa» y los turnos de ejemplo** (`demoSlots`/`DEMO`): si no cargan los turnos, muestra «No pudimos cargar los turnos» con Reintentar/WhatsApp, y nunca deja «reservar» un turno falso. Mismo backend (`/asesoria/slots`, `/asesoria/booking` de `cosmart-training`), así que sigue espejado con la agenda única (ver HANDOFF de `cosmart-workers`, 05/12: `turnoChocaConOtros`).
+
+## 11/12 — `/reserva`: campos Instagram y sitio web
+- `reserva.html`: dos campos opcionales (`#ig`, `#sw`). El backend (`/asesoria/booking`) no tiene campos para eso, así que se **anteponen al `mensaje`** ("Instagram: …\nSitio web: …"), que ya llega en el mail a Vaneh y se guarda en la reserva. No se llamó `web` al campo porque ese nombre es el honeypot anti-spam. Si se quiere guardarlos como campos propios, hay que tocar `handleBooking` en `cosmart-workers` (deploy manual).

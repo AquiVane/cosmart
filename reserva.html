@@ -155,6 +155,8 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;marg
      <div><label class="f" for="em">Email *</label><input type="email" id="em" autocomplete="email" maxlength="160" placeholder="tu@email.com"></div></div>
      <div class="two"><div><label class="f" for="ph">WhatsApp (opcional)</label><input type="tel" id="ph" autocomplete="tel" maxlength="40" placeholder="+54 9 11 ..."></div>
      <div><label class="f" for="ng">Tu negocio (opcional)</label><input type="text" id="ng" maxlength="160" placeholder="Ej: Mi peluquería"></div></div>
+     <div class="two"><div><label class="f" for="ig">Tu Instagram (opcional)</label><input type="text" id="ig" autocomplete="off" maxlength="100" placeholder="@tuusuario"></div>
+     <div><label class="f" for="sw">Tu sitio web (opcional)</label><input type="text" id="sw" inputmode="url" autocomplete="url" maxlength="200" placeholder="www.tusitio.com"></div></div>
      <label class="f" for="ms">¿Qué te gustaría charlar? (opcional)</label><textarea id="ms" maxlength="1500" placeholder="Contame brevemente tu proyecto"></textarea>
      <input class="hp" type="text" id="web" tabindex="-1" autocomplete="off" aria-hidden="true">
      <label class="chk"><input type="checkbox" id="ok"><span>Acepto la <a href="https://www.cosmart.com.ar/politica-de-privacidad" target="_blank" rel="noopener">Política de Privacidad</a> de COSMART y consiento recibir comunicaciones del ecosistema COSMART.</span></label>
@@ -205,7 +207,7 @@ document.addEventListener('click',e=>{const d=e.target.closest(".mc-d.libre"),s=
  if(d&&!d.disabled){SEL={d:d.dataset.f,h:null};renderDays();renderSlots();renderSel()}
  if(s&&!s.disabled){SEL.h=s.dataset.h;renderSlots();renderSel();$('#form').scrollIntoView({behavior:'smooth',block:'nearest'})}});
 $('#form').addEventListener('submit',async e=>{e.preventDefault();const E=$('#err');E.textContent='';
- const v={nombre:$('#nm').value.trim(),email:$('#em').value.trim(),telefono:$('#ph').value.trim(),negocio:$('#ng').value.trim(),mensaje:$('#ms').value.trim(),web:$('#web').value};
+ const v={nombre:$('#nm').value.trim(),email:$('#em').value.trim(),telefono:$('#ph').value.trim(),negocio:$('#ng').value.trim(),mensaje:[($('#ig').value.trim()?'Instagram: '+$('#ig').value.trim():''),($('#sw').value.trim()?'Sitio web: '+$('#sw').value.trim():''),$('#ms').value.trim()].filter(Boolean).join('\n').slice(0,1500),web:$('#web').value};
  if(!SEL.d||!SEL.h){E.textContent='Elegí un día y un horario.';return}
  if(!v.nombre){E.textContent='Poné tu nombre.';return}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){E.textContent='Poné un email válido.';return}

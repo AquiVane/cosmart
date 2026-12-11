@@ -307,7 +307,7 @@ h2{font-weight:800;letter-spacing:-.03em}
   .orbit-area{align-self:center;justify-self:center}
   .orbit{width:340px;margin:70px auto}
   .sat{transform:rotate(var(--a)) translateY(-170px) rotate(calc(-1 * var(--a)))}
-  .ports-wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
+  .ports-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:start}
   .ports-side{position:sticky;top:90px}
   .ports-side .sheet{margin:0}
 }

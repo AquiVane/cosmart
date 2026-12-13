@@ -70,10 +70,10 @@ h2.t{font-size:clamp(26px,4.4vw,40px);line-height:1.1;margin-bottom:8px;letter-s
 .mc-top b{font-size:17px;font-weight:800;text-transform:capitalize}
 .mc-top button{width:44px;height:44px;border-radius:99px;border:1px solid var(--border);background:rgba(255,255,255,.06);color:#fff;font:700 20px inherit;cursor:pointer}
 .mc-top button:disabled{opacity:.3;cursor:default}
-.mc-sem,.mc-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.mc-sem,.mc-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .mc-sem span{text-align:center;font-size:12px;font-weight:600;color:var(--muted);padding:4px 0}
 .mc-d{aspect-ratio:1/1;min-height:40px;border-radius:12px;border:1.5px solid transparent;background:transparent;color:#fff;font:600 15px inherit;cursor:pointer;position:relative;padding:0}
-.mc-d.off{color:rgba(255,255,255,.35);cursor:default}
+.mc-d.off{color:rgba(255,255,255,.35);cursor:default}.mc-d.ocup{color:#fff;cursor:default}.mc-d:disabled{text-decoration:none}
 .mc-d.libre{background:#1A4DAA;border-color:rgba(255,255,255,.45)}
 .mc-d.libre::after{content:'';position:absolute;bottom:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#7fd6a0}
 .mc-d[aria-pressed=true]{background:#fff;color:#091C47;border-color:#fff}
@@ -81,8 +81,8 @@ h2.t{font-size:clamp(26px,4.4vw,40px);line-height:1.1;margin-bottom:8px;letter-s
 .mc-d:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
 .slot{min-height:52px;border-radius:14px;border:2px solid var(--border);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
-.slot[aria-pressed=true]{border-color:var(--yel);background:var(--yel);color:#0B1220}
-.slot:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.slot small{display:block;font-size:11.5px;font-weight:500;color:#cfe3f7}.slot[aria-pressed=true]{background:#1A4DAA;border-color:#fff;color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.slot:disabled{opacity:.45;cursor:not-allowed;text-decoration:none;background:transparent}
 form{margin-top:6px}
 label.f{display:block;font-weight:700;font-size:13px;margin:14px 0 6px}
 input[type=text],input[type=email],input[type=tel],textarea{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:2px solid var(--border);border-radius:14px;background:rgba(255,255,255,.06);color:#fff}
@@ -196,12 +196,12 @@ function renderDays(){const el=$('#days');const ok=DATA.filter(s=>s.turnos.some(
  $('#mcTit').textContent=MESL[VM]+' '+VY;
  const lead=(new Date(Date.UTC(VY,VM,1)).getUTCDay()+6)%7,n=new Date(Date.UTC(VY,VM+1,0)).getUTCDate();let h='';
  for(let i=0;i<lead;i++)h+='<span class="mc-d vacio"></span>';
- for(let d=1;d<=n;d++){const f=`${VY}-${String(VM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,libre=map[f]===true;
-  h+=`<button type="button" class="mc-d ${libre?'libre':'off'}" data-f="${f}" aria-pressed="${SEL.d===f}" aria-label="${largo(f)}${libre?', hay horario disponible':', sin turnos'}" ${libre?'':'disabled'}>${d}</button>`}
+ for(let d=1;d<=n;d++){const f=`${VY}-${String(VM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,libre=map[f]===true,hoyS=new Date().toLocaleDateString('en-CA',{timeZone:'America/Argentina/Buenos_Aires'});
+  h+=`<button type="button" class="mc-d ${libre?'libre':(f<=hoyS?'off':'ocup')}" data-f="${f}" aria-pressed="${SEL.d===f}" aria-label="${largo(f)}${libre?', hay horario disponible':', sin turnos'}" ${libre?'':'disabled'}>${d}</button>`}
  el.innerHTML=h}
 $('#mcPrev').onclick=()=>{VM--;if(VM<0){VM=11;VY--}renderDays()};
 $('#mcNext').onclick=()=>{VM++;if(VM>11){VM=0;VY++}renderDays()};
-function renderSlots(){const s=DATA.find(x=>x.fecha===SEL.d);$('#slots').innerHTML=s?s.turnos.map(t=>`<button type="button" class="slot" data-h="${t.hora}" aria-pressed="${SEL.h===t.hora}" ${t.disponible?'':'disabled'}>${t.hora} hs</button>`).join(''):''}
+function renderSlots(){const s=DATA.find(x=>x.fecha===SEL.d);$('#slots').innerHTML=s?s.turnos.map(t=>`<button type="button" class="slot" data-h="${t.hora}" aria-pressed="${SEL.h===t.hora}" ${t.disponible?'':'disabled'}>${t.hora} hs<small>${t.disponible?'Disponible':'Ocupado'}</small></button>`).join(''):''}
 function renderSel(){const e=$('#sel');if(SEL.d&&SEL.h){e.style.display='block';e.textContent=`Tu meet: ${largo(SEL.d)} · ${SEL.h} hs (Argentina) · 20 minutos`;$('#form').classList.remove('hidden')}else{e.style.display='none';$('#form').classList.add('hidden')}}
 document.addEventListener('click',e=>{const d=e.target.closest(".mc-d.libre"),s=e.target.closest('.slot');
  if(d&&!d.disabled){SEL={d:d.dataset.f,h:null};renderDays();renderSlots();renderSel()}

@@ -66,3 +66,4 @@
 
 ## 11/12 — `/reserva`: campos Instagram y sitio web
 - `reserva.html`: dos campos opcionales (`#ig`, `#sw`). El backend (`/asesoria/booking`) no tiene campos para eso, así que se **anteponen al `mensaje`** ("Instagram: …\nSitio web: …"), que ya llega en el mail a Vaneh y se guarda en la reserva. No se llamó `web` al campo porque ese nombre es el honeypot anti-spam. Si se quiere guardarlos como campos propios, hay que tocar `handleBooking` en `cosmart-workers` (deploy manual).
+- (11/12, ajuste) `/reserva`: calendario igualado al de «Agenda tu llamada» que Vaneh aprobó: 7 columnas `minmax(0,1fr)` (antes se cortaba el domingo en celular), días futuros sin turno en blanco (solo los pasados en gris), día libre en azul con punto verde, horarios con «Disponible/Ocupado» y el elegido en azul con borde blanco.

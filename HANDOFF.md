@@ -1,5 +1,8 @@
 # HANDOFF — cosmart (sitio principal, www.cosmart.com.ar)
 
+## 22/12 — Enlaces a la página personal (pedido de Vaneh)
+- `index.html` (nombre en la sección de la fundadora + `founder.sameAs`), `links.html` (nombre en «¿Quién está detrás?» + JSON-LD) y `llms.txt` apuntan a https://aquivaneh.cosmart.com.ar/. Sin cambios de texto visible. Esa página la trabaja otra sesión (repo `aquivaneh`).
+
 ## 10/12 — «Onda de la home» en la home y las páginas internas (pedido de Vaneh, EN PRODUCCIÓN)
 - **Home:** título con la palabra rotativa (propósito/estrategia/identidad) siempre en el renglón de abajo, con alto fijo (los botones no se mueven); la ficha de «Cada puerto, una especialidad» avanza SOLA en escritorio cada 4,5 s (no se frena con el mouse quieto encima; si la persona elige uno, la cuenta arranca de ahí). Footer: un solo título «Puertos» con los 10 links (sin «Más»). El degradado queda rojo→naranja→celeste (se probó rojo→violeta→azul y a Vaneh no le gustó; se revirtió).
 - **`/fractional-cmo` y `/brujula`:** mismo look (Inter, fondo oscuro con luces, degradado animado, tarjetas de vidrio, botones píldora). Estilos compartidos en `tuneo-home.css` (cargado al final del `<head>` de ambas; cambiar ahí, no en el `<style>` de cada página). Reglas de Vaneh: borde de las cards ROJO al pasar el mouse (nunca naranja ni celeste); íconos de línea blanca fina SIN relleno ni color. Sin cambios de texto.

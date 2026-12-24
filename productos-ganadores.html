@@ -856,7 +856,7 @@ function mostrarBannerCodigo() {
     if (timerExpired()) {
       // Timer ya expiró: mostrar mensaje y brick de pago normal
       if (badgeDesc) badgeDesc.textContent = 'Acceso gratuito expirado';
-      container.innerHTML = `<div class="codigo-banner" style="background:#fef2f2;border:1px solid #fca5a5;border-radius:8px;padding:12px 16px;margin-bottom:16px;text-align:center;font-size:14px;color:#991b1b;font-weight:600">⏰ El acceso gratuito expiró — Los 10 minutos terminaron. El precio volvió a <strong>$65.000</strong></div>`;
+      container.innerHTML = `<div class="codigo-banner" style="background:#fef2f2;border:1px solid #fca5a5;border-radius:8px;padding:12px 16px;margin-bottom:16px;text-align:center;font-size:14px;color:#991b1b;font-weight:600">⏰ El acceso gratuito expiró — Los 10 minutos terminaron. El precio volvió a <strong>${fmtArs(PG_LISTA_ARS)}</strong></div>`;
       brickMP.reiniciar();
       return;
     }
@@ -896,7 +896,7 @@ function mostrarBannerCodigo() {
 }
 
 function getPrecioConDescuento() {
-  if (_codigoValido?.tipo === 'discount' && !timerExpired()) return 32500;
+  if (_codigoValido?.tipo === 'discount' && !timerExpired()) return Math.round(PG_LISTA_ARS / 2);
   return getPrecio();
 }
 
@@ -926,6 +926,30 @@ async function canjearFree() {
   }
 }
 
+// ── PESOS = USD x DÓLAR OFICIAL (VENTA) DEL DÍA ──────────────────────────────
+// USD 47 (tachado) y USD 32,90 (oferta) convertidos al dólar oficial del día, redondeado a $100. Si la
+// cotización no responde (2,5 s) quedan los pesos de respaldo de siempre. El Brick espera ese resultado
+// antes de armarse, así el monto cobrado es el mismo que se muestra.
+let PG_LISTA_ARS = 65000, PG_OFERTA_ARS = 45000;
+const fmtArs = n => '$' + Number(n).toLocaleString('es-AR');
+function pintarPreciosPG() {
+  const exp = timerExpired();
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  set('price-tachado', fmtArs(PG_LISTA_ARS)); set('smob-tachado', fmtArs(PG_LISTA_ARS));
+  set('price-main', fmtArs(exp ? PG_LISTA_ARS : PG_OFERTA_ARS)); set('smob-price', fmtArs(exp ? PG_LISTA_ARS : PG_OFERTA_ARS));
+}
+window.__pgDolarListo = (async () => {
+  try {
+    const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 2500);
+    const r = await fetch('https://dolarapi.com/v1/dolares/oficial', { signal: ctl.signal }); clearTimeout(tm);
+    const d = await r.json(); const tc = Number(d && d.venta);
+    if (!(tc > 100 && tc < 100000)) return;
+    const r100 = n => Math.round(n / 100) * 100;
+    PG_LISTA_ARS = r100(47 * tc); PG_OFERTA_ARS = r100(32.90 * tc);
+    pintarPreciosPG();
+  } catch (e) {}
+})();
+
 // Robusto (Safari/Instagram incluidos): ver js/checkout-robusto.js. Reintenta solo, recarga el SDK,
 // alterna modos de respaldo; nunca saca a la persona del checkout.
 var brickMP = CTPago.brick({
@@ -933,6 +957,7 @@ var brickMP = CTPago.brick({
   crear: () => new Promise(async (resolveReady, rejectReady) => {
     const msg = document.getElementById('mpmsg');
     try {
+      await window.__pgDolarListo;
       let preference_id = null;
       if (CTPago.modo() === 'pref') { // los modos de respaldo no necesitan preferencia
         const ctrl = new AbortController();
@@ -1011,7 +1036,7 @@ if(!_timerEnd){ _timerEnd = Date.now() + TEN_MIN; localStorage.setItem(TIMER_KEY
 _timerEnd = parseInt(_timerEnd, 10);
 
 function timerExpired(){ return Date.now() >= _timerEnd; }
-function getPrecio(){ return timerExpired() ? 65000 : 45000; }
+function getPrecio(){ return timerExpired() ? PG_LISTA_ARS : PG_OFERTA_ARS; }
 function getPrecioUSD(){ return timerExpired() ? 47.00 : 32.90; }
 
 let ppInitialized = false;
@@ -1112,7 +1137,7 @@ function applyExpired(){
   const priceMain   = document.getElementById('price-main');
   const priceTachado= document.getElementById('price-tachado');
   const badgeDesc   = document.getElementById('badge-desc');
-  if(priceMain)    priceMain.textContent  = '$65.000';
+  if(priceMain)    priceMain.textContent  = fmtArs(PG_LISTA_ARS);
   if(priceTachado) priceTachado.style.display = 'none';
   if(badgeDesc)    badgeDesc.style.display    = 'none';
   // Ocultar timer del price card y mostrar mensaje de expirado
@@ -1124,7 +1149,7 @@ function applyExpired(){
   const smobPrice = document.getElementById('smob-price');
   const smobTachado = document.getElementById('smob-tachado');
   const smobBadge = document.getElementById('smob-badge');
-  if(smobPrice) smobPrice.textContent = '$65.000';
+  if(smobPrice) smobPrice.textContent = fmtArs(PG_LISTA_ARS);
   if(smobTachado) smobTachado.style.display = 'none';
   if(smobBadge) smobBadge.style.display = 'none';
   // Sticky mobile — USD
@@ -1142,7 +1167,7 @@ function applyExpired(){
     const bannerCodigo = document.querySelector('.codigo-banner');
     if(bannerCodigo) bannerCodigo.outerHTML = `
       <div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:8px;padding:12px 16px;margin-bottom:16px;text-align:center;font-size:14px;color:#991b1b;font-weight:600">
-        ⏰ El código expiró — Los 10 minutos terminaron. El precio volvió a <strong>$65.000</strong>
+        ⏰ El código expiró — Los 10 minutos terminaron. El precio volvió a <strong>${fmtArs(PG_LISTA_ARS)}</strong>
       </div>`;
   }
   // USD price card

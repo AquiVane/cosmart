@@ -398,6 +398,35 @@ h1,h2,h3,.logo-badge-text,.sidebar-title,.modal-title{font-family:var(--font-dis
 
 const API = 'https://cosmart-training.conglomeradocosmart.workers.dev';
 
+// ── AVISO DE ACTUALIZACIÓN DEL CURSO ──────────────────────────
+// Si el curso se actualiza mientras la persona tiene el campus abierto, aparece un aviso para refrescar la página.
+// No toca el progreso: se guarda en el servidor.
+(function () {
+  var vActual = null;
+  function mostrar() {
+    if (document.getElementById('ct-update-banner')) return;
+    var b = document.createElement('div');
+    b.id = 'ct-update-banner'; b.setAttribute('role', 'status');
+    b.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;background:#0D2B6B;color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:14px;line-height:1.4;box-shadow:0 2px 10px rgba(0,0,0,.35);text-align:center';
+    b.innerHTML = '<span style="color:#fff">Actualizamos el curso. Refrescá la página para ver la última versión.</span>'
+      + '<button type="button" id="ct-update-btn" style="background:#E8B84B;color:#0D2B6B;border:0;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer;font-size:14px">Actualizar</button>'
+      + '<button type="button" id="ct-update-later" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:8px;padding:8px 14px;cursor:pointer;font-size:14px">Después</button>';
+    document.body.appendChild(b);
+    document.getElementById('ct-update-btn').onclick = function () { location.reload(); };
+    document.getElementById('ct-update-later').onclick = function () { b.remove(); };
+  }
+  function chequear() {
+    fetch(API + '/api/curso/version').then(function (r) { return r.json(); }).then(function (d) {
+      var v = d && d.version; if (!v) return;
+      if (vActual === null) { vActual = v; return; }
+      if (v !== vActual) mostrar();
+    }).catch(function () {});
+  }
+  chequear();
+  setInterval(chequear, 300000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) chequear(); });
+})();
+
 // ── AUTH ──────────────────────────────────────────────────────
 const token   = localStorage.getItem('ct_token');
 const nombre   = localStorage.getItem('ct_nombre') || '';
@@ -455,10 +484,10 @@ const CURSO = [
       { id:'step-09', title:'Ahorra tiempo o dinero', time:'9 min',
         body:''
       },
-      { id:'step-09b', title:'La relación entre eficiencia y éxito en el mercado', time:'7 min',
+      { id:'step-09b', title:'Productos que expresan identidad', time:'7 min',
         body:''
       },
-      { id:'step-09c', title:'Productos populares que ahorran tiempo o dinero', time:'6 min',
+      { id:'step-09c', title:'Productos que detienen el scroll', time:'6 min',
         body:''
       },
       { id:'step-10', title:'Productos únicos y personalizados', time:'8 min',
@@ -545,6 +574,12 @@ const CURSO = [
       { id:'step-27', title:'Lo que aprendimos — repaso del Día 3', time:'9 min',
         body:''
       },
+      { id:'step-28', title:'Cómo escalar sin perder rentabilidad', time:'Complemento · 8 min',
+        body:''
+      },
+      { id:'step-bonus1', title:'Nichos con potencial de rentabilidad', time:'Complemento · 8 min',
+        body:''
+      },
       { id:'step-checklist', title:'Checklist Final y Cierre de Escala 3 🏁', time:'6 min',
         body:''
       },
@@ -597,7 +632,11 @@ CURSO.forEach(esc => {
     ALL_STEPS_ORD.push(s.id);
   });
 });
-const TOTAL_STEPS = ALL_STEPS_ORD.length;
+// Lecciones complementarias (se sumaron después de que muchas personas terminaron el curso): están disponibles para todos, pero no
+// cuentan para el % de avance ni para marcar una escala como completa, así nadie que ya terminó ve cambiar su progreso.
+const COMPLEMENTO = ['step-28', 'step-bonus1'];
+const TOTAL_STEPS = ALL_STEPS_ORD.filter(id => !COMPLEMENTO.includes(id)).length;
+function completadosCurso() { return [...completedSteps].filter(id => !COMPLEMENTO.includes(id)).length; }
 
 // ── STATE ─────────────────────────────────────────────────────
 let completedSteps = new Set();
@@ -688,10 +727,10 @@ function calcUnlocked(sd) {
 }
 
 function updateProgress() {
-  const pct = Math.round((completedSteps.size / TOTAL_STEPS) * 100);
+  const pct = Math.min(100, Math.round((completadosCurso() / TOTAL_STEPS) * 100));
   document.getElementById('progress-pct').textContent = pct + '%';
   document.getElementById('progress-bar').style.width = pct + '%';
-  document.getElementById('sb-comp').textContent = completedSteps.size;
+  document.getElementById('sb-comp').textContent = completadosCurso();
   document.getElementById('sb-total').textContent = TOTAL_STEPS;
   document.getElementById('sb-pct').textContent = pct + '%';
 }
@@ -702,7 +741,7 @@ function renderSidebar() {
   container.innerHTML = '';
   CURSO.forEach(esc => {
     const isUnlocked = unlockedEscalas.includes(esc.escala);
-    const escCompleted = esc.steps.every(s => completedSteps.has(s.id));
+    const escCompleted = esc.steps.filter(s => !COMPLEMENTO.includes(s.id)).every(s => completedSteps.has(s.id));
     const isActive = esc.steps.some(s => s.id === currentStepId);
 
     const group = document.createElement('div');
@@ -713,7 +752,7 @@ function renderSidebar() {
     chip.innerHTML = `
       <span class="chip-name">${esc.label}</span>
       <span class="chip-badge ${!isUnlocked ? 'locked' : escCompleted ? 'done' : ''}">
-        ${!isUnlocked ? '🔒' : escCompleted ? '✓' : esc.steps.filter(s=>completedSteps.has(s.id)).length + '/' + esc.steps.length}
+        ${!isUnlocked ? '🔒' : escCompleted ? '✓' : esc.steps.filter(s=>!COMPLEMENTO.includes(s.id) && completedSteps.has(s.id)).length + '/' + esc.steps.filter(s=>!COMPLEMENTO.includes(s.id)).length}
       </span>`;
     if (isUnlocked) {
       chip.style.cursor = 'pointer';
@@ -821,7 +860,7 @@ function renderContent(stepId) {
       </div>
       <div class="step-body">${step.body}</div>
     </div>
-    ${isCertPage ? renderCertSection() : ''}
+    ${isCertPage ? renderCertSection() + renderEcosistema() : ''}
     <div class="nav-btns">
       ${prevId ? `<button class="btn-nav btn-prev" onclick="navigateTo('${prevId}')">← Anterior</button>` : '<div></div>'}
       <div style="display:flex;gap:10px;align-items:center">
@@ -836,6 +875,12 @@ function renderContent(stepId) {
       </div>
     </div>
   `;
+}
+
+// Presentación del ecosistema COSMART: se muestra DEBAJO del certificado, solo cuando la persona ya completó la certificación.
+const ECOSISTEMA_HTML = "<h3>El ecosistema COSMART</h3>\n<p>COSMART Training es solo uno de los Puertos. El conglomerado tiene verticales especializadas para cada dimensión de tu negocio — explorá la que más necesitás ahora:</p>\n<style>\n.puertos-grid{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:12px;margin:20px 0;padding-bottom:8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}\n.puertos-grid::-webkit-scrollbar{height:4px}\n.puertos-grid::-webkit-scrollbar-track{background:rgba(0,0,0,0.05);border-radius:2px}\n.puertos-grid::-webkit-scrollbar-thumb{background:rgba(13,43,107,0.3);border-radius:2px}\n.puerto-card{background:#0D2B6B;border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:14px 16px;text-decoration:none;display:flex;align-items:flex-start;gap:10px;transition:background 0.2s;min-width:170px;flex-shrink:0}\n.puerto-card:hover{background:#1A4DAA}\n.puerto-icon{width:28px;height:28px;flex-shrink:0}\n.puerto-name{font-weight:700;font-size:13px;color:#fff;margin:0 0 3px}\n.puerto-desc{font-size:11px;color:rgba(255,255,255,.7);margin:0;line-height:1.4}\n.curso-banner{background:linear-gradient(135deg,#0D2B6B 0%,#1a3d8f 100%);border-radius:12px;padding:24px;margin:28px 0;color:#fff;text-align:center}\n.curso-banner h4{margin:0 0 8px;font-size:18px;font-weight:700}\n.curso-banner p{margin:0 0 16px;font-size:14px;opacity:0.9;line-height:1.5}\n.curso-badge{display:inline-block;background:#E8B84B;color:#0D2B6B;font-weight:800;font-size:12px;padding:3px 10px;border-radius:20px;margin-bottom:12px;letter-spacing:0.5px}\n.curso-cta{display:inline-block;background:#E8B84B;color:#0D2B6B;font-weight:700;font-size:15px;padding:12px 28px;border-radius:8px;text-decoration:none;transition:opacity 0.2s}\n.curso-cta:hover{opacity:0.9}\n</style>\n<div class=\"puertos-grid\">\n  <a class=\"puerto-card\" href=\"https://brujula.cosmart.com.ar\" target=\"_blank\" rel=\"noopener\">\n    <svg class=\"puerto-icon\" viewBox=\"0 0 32 32\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"16\" cy=\"16\" r=\"13\" stroke=\"white\" stroke-width=\"2\"/><circle cx=\"16\" cy=\"16\" r=\"3\" fill=\"white\"/><path d=\"M16 7v3M16 22v3M7 16h3M22 16h3\" stroke=\"white\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M12 12l2.5 2.5M17.5 17.5L20 20\" stroke=\"rgba(255,255,255,0.6)\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>\n    <div class=\"puerto-info\"><p class=\"puerto-name\">Brújula</p><p class=\"puerto-desc\">Contenidos, estrategia y presencia digital para marcas que quieren crecer.</p></div>\n  </a>\n  <a class=\"puerto-card\" href=\"https://rumbovoraz.cosmart.com.ar\" target=\"_blank\" rel=\"noopener\">\n    <svg class=\"puerto-icon\" viewBox=\"0 0 32 32\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\" stroke=\"white\" stroke-width=\"2\"/><path d=\"M21 13l7 3-7 3V13z\" fill=\"white\"/><path d=\"M7 10V8a4 4 0 018 0v2\" stroke=\"white\" stroke-width=\"2\"/></svg>\n    <div class=\"puerto-info\"><p class=\"puerto-name\">Rumbo Voraz</p><p class=\"puerto-desc\">Publicidad digital — Instagram, Facebook, TikTok y Google Ads.</p></div>\n  </a>\n  <a class=\"puerto-card\" href=\"https://desing.cosmart.com.ar\" target=\"_blank\" rel=\"noopener\">\n    <svg class=\"puerto-icon\" viewBox=\"0 0 32 32\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M6 26l4-1 13-13-3-3L7 22l-1 4z\" stroke=\"white\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M17 9l3 3\" stroke=\"white\" stroke-width=\"2\"/><path d=\"M20 6l3 3-2 2-3-3 2-2z\" fill=\"rgba(255,255,255,0.6)\"/></svg>\n    <div class=\"puerto-info\"><p class=\"puerto-name\">Design</p><p class=\"puerto-desc\">Diseño multimedia, gráfico, redes sociales y páginas web que convierten.</p></div>\n  </a>\n  <a class=\"puerto-card\" href=\"https://euforia.cosmart.com.ar\" target=\"_blank\" rel=\"noopener\">\n    <svg class=\"puerto-icon\" viewBox=\"0 0 32 32\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"8\" width=\"18\" height=\"14\" rx=\"2\" stroke=\"white\" stroke-width=\"2\"/><path d=\"M22 13l6-3v12l-6-3V13z\" fill=\"white\"/><circle cx=\"13\" cy=\"15\" r=\"3\" stroke=\"rgba(255,255,255,0.6)\" stroke-width=\"2\"/></svg>\n    <div class=\"puerto-info\"><p class=\"puerto-name\">Euforia</p><p class=\"puerto-desc\">Base de creadoras UGC para marcas que buscan contenido auténtico.</p></div>\n  </a>\n  <a class=\"puerto-card\" href=\"https://comunicos.cosmart.com.ar\" target=\"_blank\" rel=\"noopener\">\n    <svg class=\"puerto-icon\" viewBox=\"0 0 32 32\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M6 6h20a2 2 0 012 2v12a2 2 0 01-2 2H12l-6 4V20H6a2 2 0 01-2-2V8a2 2 0 012-2z\" stroke=\"white\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M10 13h12M10 17h8\" stroke=\"rgba(255,255,255,0.6)\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>\n    <div class=\"puerto-info\"><p class=\"puerto-name\">ComuniCOS</p><p class=\"puerto-desc\">Comunidad y comunicación estratégica para negocios digitales.</p></div>\n  </a>\n  <a class=\"puerto-card\" href=\"https://mpg.cosmart.com.ar\" target=\"_blank\" rel=\"noopener\">\n    <svg class=\"puerto-icon\" viewBox=\"0 0 32 32\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"16\" cy=\"16\" r=\"5\" stroke=\"white\" stroke-width=\"2\"/><path d=\"M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l3 3M21.5 21.5l3 3M7.5 24.5l3-3M21.5 10.5l3-3\" stroke=\"rgba(255,255,255,0.6)\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>\n    <div class=\"puerto-info\"><p class=\"puerto-name\">MPG</p><p class=\"puerto-desc\">Flujos de conversación para chatbots · WhatsApp · Instagram · Telegram.</p></div>\n  </a>\n  <a class=\"puerto-card\" href=\"https://talent.cosmart.com.ar\" target=\"_blank\" rel=\"noopener\">\n    <svg class=\"puerto-icon\" viewBox=\"0 0 32 32\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"16\" cy=\"10\" r=\"5\" stroke=\"white\" stroke-width=\"2\"/><path d=\"M6 28c0-5.523 4.477-10 10-10s10 4.477 10 10\" stroke=\"white\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>\n    <div class=\"puerto-info\"><p class=\"puerto-name\">Talent</p><p class=\"puerto-desc\">Personal branding — encontrá artistas para tus eventos o si sos artista te representamos.</p></div>\n  </a>\n  <a class=\"puerto-card\" href=\"https://shows.cosmart.com.ar\" target=\"_blank\" rel=\"noopener\">\n    <svg class=\"puerto-icon\" viewBox=\"0 0 32 32\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M4 24h24M8 24V14l8-8 8 8v10\" stroke=\"white\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"13\" y=\"18\" width=\"6\" height=\"6\" rx=\"1\" stroke=\"rgba(255,255,255,0.6)\" stroke-width=\"2\"/></svg>\n    <div class=\"puerto-info\"><p class=\"puerto-name\">Producción de Shows</p><p class=\"puerto-desc\">Shows para eventos corporativos y fiestas sociales.</p></div>\n  </a>\n</div>\n<div class=\"curso-banner\">\n  <span class=\"curso-badge\">NUEVO CURSO · 50% OFF EXCLUSIVO</span>\n  <h4>Contenidos para Redes Sociales</h4>\n  <p>Aprendé a crear contenido que conecta, convierte y construye comunidad — con estrategia real y herramientas de IA. El próximo paso en tu camino COSMART.</p>\n  <a class=\"curso-cta\" href=\"https://cosmart.com.ar/cursos/contenidosrrss\">Accedé con 50% OFF →</a>\n</div>\n";
+function renderEcosistema() {
+  return '<div class="content-card" style="margin-top:1rem"><div class="step-body">' + ECOSISTEMA_HTML + '</div></div>';
 }
 
 function renderCertSection() {

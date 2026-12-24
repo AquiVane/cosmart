@@ -166,7 +166,7 @@ async function register(){
     const r = await fetch(`${API}/auth/register`, {
       method: 'POST',
       headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({ reg_token: regToken, nombre, apellido, password: pass })
+      body: JSON.stringify({ reg_token: regToken, nombre, apellido, email, password: pass })
     });
     const d = await r.json();
     if(!r.ok){ showErr(d.error || 'Error al crear la cuenta'); return; }

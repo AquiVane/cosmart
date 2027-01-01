@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Reservá tu turno y hablemos de tu proyecto | Vaneh Fernández · COSMART</title>
 <link rel="canonical" href="https://www.cosmart.com.ar/reserva">
+<link rel="preconnect" href="https://cosmart-training.conglomeradocosmart.workers.dev">
 <meta name="description" content="Reservá una meet de 20 minutos con Vaneh Fernández, fundadora de COSMART y Fractional CMO. Hablemos de tu proyecto y de cómo automatizar los turnos de tu negocio.">
 <meta property="og:title" content="Reservá tu turno y hablemos de tu proyecto · Vaneh Fernández">
 <meta property="og:description" content="Una meet de 20 minutos para hablar de tu proyecto y automatizar los turnos de tu negocio.">
@@ -182,9 +183,17 @@ const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'
 const parse=f=>{const[a,b,c]=f.split('-').map(Number);return new Date(Date.UTC(a,b-1,c,12))};
 const largo=f=>{const d=parse(f);return `${DIAS[d.getUTCDay()]} ${d.getUTCDate()} de ${MES[d.getUTCMonth()]}`};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function fetchSlots(ms){const c=new AbortController();const to=setTimeout(()=>c.abort(),ms);try{const r=await fetch(`${API}/asesoria/slots?weeks=8`,{signal:c.signal,cache:'no-store'});if(!r.ok)throw 0;return(await r.json()).slots||[]}finally{clearTimeout(to)}}
 async function load(){
- try{const c=new AbortController();const to=setTimeout(()=>c.abort(),15000);const r=await fetch(`${API}/asesoria/slots?weeks=8`,{signal:c.signal});clearTimeout(to);if(!r.ok)throw 0;DATA=(await r.json()).slots||[];renderDays()}
- catch(e){DATA=[];$('#days').innerHTML='<span class="sub" style="grid-column:1/-1">No pudimos cargar los turnos. <a href="#" id="reintentar" style="color:var(--yel);font-weight:700">Reintentar</a> o escribime por WhatsApp.</span>';const r=$('#reintentar');if(r)r.onclick=ev=>{ev.preventDefault();$('#days').innerHTML='<span class="sub" style="grid-column:1/-1">Cargando turnos…</span>';load()}}}
+ const el=$('#days');
+ if(!DATA.length){try{const k=JSON.parse(localStorage.getItem('cs_slots')||'null');if(k&&Date.now()-k.t<600000&&k.d&&k.d.length){DATA=k.d;renderDays()}}catch(e){}}
+ const hint=setTimeout(()=>{if(!DATA.length)el.innerHTML='<span class="sub" style="grid-column:1/-1">Sigue cargando… tarda unos segundos más de lo normal.</span>'},5000);
+ let ok=false;
+ for(let i=0;i<3&&!ok;i++){try{DATA=await fetchSlots(i?12000:7000);ok=true}catch(e){if(i<2)await new Promise(r=>setTimeout(r,700))}}
+ clearTimeout(hint);
+ if(ok){try{localStorage.setItem('cs_slots',JSON.stringify({t:Date.now(),d:DATA}))}catch(e){}renderDays();return}
+ if(DATA.length)return;
+ el.innerHTML='<span class="sub" style="grid-column:1/-1">No pudimos cargar los turnos. <a href="#" id="reintentar" style="color:var(--yel);font-weight:700">Reintentar</a> o escribime por WhatsApp.</span>';const r=$('#reintentar');if(r)r.onclick=ev=>{ev.preventDefault();el.innerHTML='<span class="sub" style="grid-column:1/-1">Cargando turnos…</span>';load()}}
 let VY,VM;const MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 function initMes(){const f=(DATA.find(s=>s.turnos.some(t=>t.disponible))||DATA[0]||{}).fecha;const d=f?parse(f):new Date();VY=d.getUTCFullYear();VM=d.getUTCMonth()}
 function renderDays(){const el=$('#days');const ok=DATA.filter(s=>s.turnos.some(t=>t.disponible));

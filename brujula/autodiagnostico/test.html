@@ -223,7 +223,6 @@ function intro(){return `
  <div class="card"><h3>Todo viaje empieza sabiendo dónde estás parado</h3>
  <p>Tu negocio es el vehículo. Vos sos el conductor. Y antes de pisar el acelerador, conviene saber cómo está el motor y en qué marcha vas.</p>
  <p style="margin:0">Por cada pregunta elegí <b style="color:#fff">Sí</b> (2 puntos) si lo cumplís bien, <b style="color:#fff">A medias</b> (1) o <b style="color:#fff">Todavía no</b> (0). Cada punto es un km/h.</p></div>
- <div class="tip">${ICON_I}<span><b style="color:#fff">Tip:</b> hacelo desde el celular, como lo ve tu cliente. Después abrí tus perfiles en una ventana de incógnito o desde la cuenta de una amiga, para verlos sin tus filtros ni tu historial.</span></div>
  <button class="btn block" data-a="start">Empezar el autodiagnóstico</button>`}
 
 function stdOpts(i,k,q){return `<div class="opts" role="radiogroup" aria-label="${esc(q[0])}">${OPTS.map(o=>{const id=`q${i}_${k}_${o[0]}`;return `<input type="radio" name="q${i}_${k}" id="${id}" value="${o[0]}" data-b="${i}" data-k="${k}" ${S.ans[i][k]===o[0]?'checked':''}><label for="${id}">${o[1]}</label>`}).join('')}</div>`}

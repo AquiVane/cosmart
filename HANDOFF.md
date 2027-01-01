@@ -5,6 +5,7 @@
 - **Lead:** POST `/leadmagnet/captura` del core con `magnetId:'autodiagnostico'` (el mismo de la landing del PDF: CRM vertical Brújula + mail de entrega de la guía + seguimiento a los 3 días). `empresa` y `puntaje` viajan en el body pero **el core todavía no los guarda**. Evento `autodiagnostico_online_completo` en `dataLayer`.
 - **Pendiente:** magnet propio `autodiagnostico-pymes` en el core (guardar empresa, cargo, tamaño, redes, puntaje, respuestas; mail con el diagnóstico personalizado) = cambio del core + deploy manual con aviso previo. Hasta entonces el mail que recibe la persona es el de la guía PDF. Tampoco se linkeó desde la landing del PDF (no pedido).
 - Sitemap y `llms.txt` actualizados.
+- **Pregunta inicial «¿Tu negocio tiene sitio web?» (01/01, textos aprobados por Vaneh):** si responde «Todavía no tengo» se saltea el Bloque 1 y web suma 0/18 (tope posible 32 de 50); el resultado lo marca como primer punto en 0. El body del lead suma `sinSitioWeb`. Se sacó el tip de la portada (era de la versión para clientes). Los textos nuevos se muestran y se aprueban ANTES de subirlos.
 
 ## 22/12 — Enlaces a la página personal (pedido de Vaneh)
 - `index.html` (nombre en la sección de la fundadora + `founder.sameAs`), `links.html` (nombre en «¿Quién está detrás?» + JSON-LD) y `llms.txt` apuntan a https://aquivaneh.cosmart.com.ar/. Sin cambios de texto visible. Esa página la trabaja otra sesión (repo `aquivaneh`).

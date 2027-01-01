@@ -32,6 +32,13 @@
   </url>
 
   <url>
+    <loc>https://www.cosmart.com.ar/brujula/autodiagnostico/test</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://www.cosmart.com.ar/fractional-cmo</loc>
     <lastmod>2026-08-19</lastmod>
     <changefreq>monthly</changefreq>
